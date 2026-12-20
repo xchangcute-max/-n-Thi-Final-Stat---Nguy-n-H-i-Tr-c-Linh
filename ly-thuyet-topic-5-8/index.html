@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn lý thuyết Topic 5–8</title>
+<meta name="claude:search" content="Trang ôn lý thuyết thống kê kinh doanh Topic 5 đến 8: biến ngẫu nhiên và phân phối rời rạc (Uniform, Binomial, Poisson), phân phối chuẩn, phân phối mẫu và khoảng tin cậy, kiểm định giả thuyết một mẫu. Mỗi topic có giải thích tiếng Việt, công thức, hình và biểu đồ chụp từ bài giảng, mẹo tránh bẫy và danh sách bài tập tự luyện không kèm đáp án. Giống một study guide hay cheat sheet nhiều màu, mỗi topic một màu riêng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf2,#141226);--ink:light-dark(#1d1a2f,#f4f1ff);--soft:light-dark(#4d4866,#c9c3e6);
+--navy:#1b1347;--sun:#ffc53d;
+--c5:#ff5a36;--c6:#00a3a3;--c7:#6d4aff;--c8:#e0287d;
+--t5:light-dark(#fff0ea,#2a1712);--t6:light-dark(#e3f7f6,#0e2626);--t7:light-dark(#efeaff,#1c1838);--t8:light-dark(#fde9f2,#2a1220);
+--card:light-dark(#ffffff,#211d3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+h1{font-size:clamp(34px,5.6vw,54px);line-height:1.05;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0;font-weight:800}
+h3{font-size:22px;line-height:1.25;margin:44px 0 10px;font-weight:800;display:flex;gap:10px;align-items:baseline}
+h3 .n{flex:none;color:#fff;background:var(--a);border-radius:8px;padding:0 9px;font-size:16px;line-height:28px}
+h4{font-size:17px;margin:20px 0 6px;color:var(--a)}
+p,li{max-width:75ch}
+ul{padding-left:22px}li{margin:3px 0}
+b,strong{font-weight:800}
+.hero{background:var(--navy);color:#fff;padding:48px 0 40px}
+.hero p{color:#d9d3ff;font-size:18px;max-width:60ch}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:820px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.road a{display:block;color:#fff;text-decoration:none;border-radius:16px;padding:16px 16px 14px;background:var(--a);transition:transform .15s}
+.road a:hover,.road a:focus-visible{transform:translateY(-3px);outline:3px solid var(--sun)}
+.road svg{width:100%;height:84px;display:block;margin-bottom:8px}
+.road b{display:block;font-size:20px;line-height:1.2}
+.road span{font-size:14px;opacity:.92}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:14px;color:#d9d3ff}
+.flow i{font-style:normal;background:rgba(255,255,255,.12);border-radius:20px;padding:4px 12px}
+nav{position:sticky;top:0;z-index:30;background:var(--navy);border-top:1px solid #352a7a}
+nav .scroll{display:flex;gap:6px;padding:8px max(4vw,16px);overflow-x:auto;white-space:nowrap}
+nav a{flex:none;color:#fff;text-decoration:none;border-radius:20px;padding:8px 14px;font-weight:600;font-size:14.5px;background:var(--a)}
+nav a.k{background:var(--sun);color:var(--navy)}
+section.topic{background:var(--tint);padding-bottom:56px}
+.band{background:var(--a);color:#fff;padding:34px 0 30px}
+.band .tag{display:inline-block;background:rgba(255,255,255,.22);border-radius:20px;padding:3px 12px;font-weight:600;font-size:14px;margin-bottom:10px}
+.band p{margin:10px 0 0;font-size:17px;color:#fff;opacity:.95}
+.t5{--a:var(--c5);--tint:var(--t5)}.t6{--a:var(--c6);--tint:var(--t6)}.t7{--a:var(--c7);--tint:var(--t7)}.t8{--a:var(--c8);--tint:var(--t8)}
+.f{background:var(--card);border:2px solid var(--a);border-radius:14px;padding:10px 16px;margin:14px 0;overflow-x:auto;box-shadow:4px 4px 0 var(--a)}
+.f .katex-display{margin:.5em 0}
+.f small{display:block;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin:16px 0}
+.card{background:var(--card);border-radius:14px;padding:14px 18px;border-top:6px solid var(--a)}
+.card h4{margin-top:4px}
+.warn{background:#fff3c4;color:#3d2f00;border-radius:14px;padding:12px 16px;margin:16px 0;border-left:8px solid var(--sun)}
+.warn b:first-child{color:#a35a00}
+.tip{background:var(--card);border-radius:14px;padding:12px 16px;margin:16px 0;border-left:8px solid var(--a)}
+figure{margin:18px 0;background:#fff;border-radius:14px;padding:10px;border:3px solid var(--a)}
+figure img{width:100%;height:auto;display:block;border-radius:6px;cursor:zoom-in}
+figcaption{color:#3a3550;font-size:14.5px;padding:8px 4px 2px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
+.figs figure{margin:8px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;margin:14px 0;font-size:15px}
+th{background:var(--a);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+td{padding:7px 10px;border-top:1px solid light-dark(#eee6ff,#3a3460);vertical-align:top}
+.scroll{overflow-x:auto}
+.ex{background:var(--navy);color:#fff;border-radius:18px;padding:22px clamp(16px,3vw,30px);margin-top:44px}
+.ex h3{margin-top:0;color:#fff}
+.ex h3 .n{background:var(--sun);color:var(--navy)}
+.ex ol{padding-left:24px;margin:0}
+.ex li{margin:12px 0;max-width:none}
+.ex li::marker{color:var(--sun);font-weight:800}
+.ex .sub{color:#d9d3ff;font-size:15px}
+.ex .grp{color:var(--sun);font-weight:800;margin:22px 0 4px;font-size:15px}
+.pill{display:inline-block;border-radius:20px;padding:1px 10px;font-size:13.5px;font-weight:600;background:var(--a);color:#fff;margin-right:4px}
+.keyband{background:var(--sun);color:var(--navy);padding:44px 0 56px}
+.keyband table th{background:var(--navy)}
+.keyband table{color:var(--ink)}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
+.dec div{background:#fff;color:#1d1a2f;border-radius:14px;padding:14px 16px;border-left:8px solid var(--a)}
+.dec b{display:block}
+footer{background:var(--navy);color:#d9d3ff;padding:22px 0;font-size:14px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog img{max-width:96vw;max-height:90vh;display:block;background:#fff;border-radius:10px}
+dialog::backdrop{background:rgba(15,10,40,.82)}
+dialog button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-radius:22px;border:0;background:var(--sun);font-size:22px;font-weight:800;cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--a)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<h1>Ôn lý thuyết Topic 5–8</h1>
+<p>Từ biến ngẫu nhiên rời rạc, qua phân phối chuẩn và phân phối mẫu, tới khoảng tin cậy và kiểm định giả thuyết. Mỗi topic có định nghĩa, công thức, hình chụp từ bài giảng, bẫy hay gặp và bài tập tự luyện ở cuối.</p>
+<div class="road">
+<a href="#t5" class="t5"><svg viewBox="0 0 200 84" aria-hidden="true"><g fill="#fff"><rect x="14" y="58" width="16" height="22"/><rect x="38" y="34" width="16" height="46"/><rect x="62" y="12" width="16" height="68"/><rect x="86" y="22" width="16" height="58"/><rect x="110" y="44" width="16" height="36"/><rect x="134" y="62" width="16" height="18"/><rect x="158" y="72" width="16" height="8"/></g></svg><b>Topic 5</b><span>Biến ngẫu nhiên rời rạc, Uniform, Binomial, Poisson</span></a>
+<a href="#t6" class="t6"><svg viewBox="0 0 200 84" aria-hidden="true"><path d="M4 80 C60 80 70 6 100 6 C130 6 140 80 196 80" fill="none" stroke="#fff" stroke-width="5"/><path d="M120 22 C134 40 140 80 196 80 L120 80Z" fill="#fff" opacity=".55"/></svg><b>Topic 6</b><span>Phân phối liên tục, phân phối chuẩn, Z</span></a>
+<a href="#t7" class="t7"><svg viewBox="0 0 200 84" aria-hidden="true"><path d="M4 80 C70 80 80 40 100 40 C120 40 130 80 196 80" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M40 80 C84 80 88 6 100 6 C112 6 116 80 160 80" fill="none" stroke="#fff" stroke-width="5"/><path d="M60 66 H140" stroke="#ffc53d" stroke-width="6" stroke-linecap="round"/></svg><b>Topic 7</b><span>Phân phối mẫu, CLT, khoảng tin cậy</span></a>
+<a href="#t8" class="t8"><svg viewBox="0 0 200 84" aria-hidden="true"><path d="M4 80 C60 80 70 8 100 8 C130 8 140 80 196 80" fill="none" stroke="#fff" stroke-width="5"/><path d="M4 80 C26 80 34 74 44 64 L44 80Z M196 80 C174 80 166 74 156 64 L156 80Z" fill="#ffc53d"/></svg><b>Topic 8</b><span>Kiểm định giả thuyết một mẫu</span></a>
+</div>
+<div class="flow"><i>Đếm được → rời rạc</i><i>Đo được → liên tục</i><i>Lấy mẫu → x̄ và p có phân phối riêng</i><i>Ước lượng (CI) và kiểm định dùng chung phân phối đó</i></div>
+</div>
+</header>
+
+<nav><div class="scroll">
+<a href="#t5" class="t5">Topic 5 · Rời rạc</a><a href="#t6" class="t6">Topic 6 · Chuẩn</a><a href="#t7" class="t7">Topic 7 · Mẫu & CI</a><a href="#t8" class="t8">Topic 8 · Kiểm định</a><a href="#key" class="k">Chọn công thức nào?</a>
+</div></nav>
+
+<!-- ======================= TOPIC 5 ======================= -->
+<section class="topic t5" id="t5">
+<div class="band"><div class="wrap">
+<span class="tag">Topic 5</span>
+<h2>Biến ngẫu nhiên và phân phối xác suất rời rạc</h2>
+<p>Gán số cho kết quả ngẫu nhiên, mô tả xác suất của từng giá trị, rồi tóm tắt bằng kỳ vọng và phương sai. Ba phân phối rời rạc cần nắm: Uniform, Binomial, Poisson.</p>
+</div></div>
+<div class="wrap">
+
+<h3><span class="n">5.1</span>Biến ngẫu nhiên (random variable)</h3>
+<div class="two"><div>
+<p>Nhiều quá trình trong đời sống sinh ra dữ liệu có thể coi là ngẫu nhiên. Ta mô tả chúng bằng các mô hình xác suất quen thuộc.</p>
+<ul>
+<li><b>Biến ngẫu nhiên</b> là một <b>hàm (quy tắc)</b> gán <b>một con số</b> cho mỗi kết quả trong không gian mẫu \(\Omega\) của một phép thử ngẫu nhiên.</li>
+<li>Tên gọi dễ gây hiểu lầm: nó không nói về "sự ngẫu nhiên" hay "sự biến thiên", mà chỉ là <b>phép gán số</b>.</li>
+<li>Ký hiệu: chữ in hoa \(X, Y, Z\) là biến ngẫu nhiên; chữ thường \(x, y, z\) là giá trị cụ thể của nó.</li>
+</ul>
+<div class="tip"><b>Ví dụ.</b> Tung đồng xu: có thể đặt \(X=0\) nếu ngửa (head), \(X=1\) nếu sấp (tail); hoặc \(Y=-1\) / \(Y=1\). Cùng một phép thử có thể tạo nhiều biến ngẫu nhiên khác nhau. Tung xúc xắc: mặt 1–6 gán số 1–6. Bầu cua: Gà=1, Cá=2, Cua=3, Nai=4, Tôm=5, Bầu=6. Tổng hai xúc xắc: \(X\in\{2,3,\dots,12\}\).</div>
+</div><div>
+<figure><img src="img/t5-04.jpg" alt="Sơ đồ biến ngẫu nhiên ánh xạ không gian mẫu vào trục số thực" loading="lazy"><figcaption>Biến ngẫu nhiên X là phép ánh xạ từ không gian mẫu Ω sang trục số thực.</figcaption></figure>
+<figure><img src="img/t5-17.jpg" alt="Sơ đồ xúc xắc: không gian mẫu, tập số thực, khoảng 0 đến 1" loading="lazy"><figcaption>Hai bước: X gán kết quả thành số, rồi phân phối P(X=x) gán mỗi số một xác suất trong [0, 1].</figcaption></figure>
+</div></div>
+
+<h3><span class="n">5.2</span>Rời rạc hay liên tục?</h3>
+<div class="two"><div>
+<table class="stack"><thead><tr><th></th><th>Rời rạc (discrete)</th><th>Liên tục (continuous)</th></tr></thead><tbody>
+<tr><td>Câu hỏi</td><td>"How many?" (đếm)</td><td>"How much?" (đo)</td></tr>
+<tr><td>Ví dụ</td><td>Số môn học, số khách hàng, số lần bắn đến khi trúng</td><td>Chiều cao, cân nặng, doanh thu, thời gian chờ</td></tr>
+<tr><td>Phân phối</td><td>Binomial, Poisson, Uniform rời rạc</td><td>Normal, Exponential</td></tr>
+</tbody></table>
+<div class="tip"><b>Hữu hạn hay vô hạn?</b>
+<ul>
+<li>Bắn cung đến khi trúng: \(X=\{1,2,3,\dots\}\) là <b>rời rạc, vô hạn đếm được</b>.</li>
+<li>Rót nước vào chai 2 lít: \(0\le X\le 2\) là <b>liên tục</b>, bị chặn trong một khoảng.</li>
+<li>Thời gian chờ thanh toán ở siêu thị: \(X\in[0,+\infty)\) là <b>liên tục, không bị chặn trên</b>.</li>
+</ul></div>
+</div><div>
+<figure><img src="img/c6-05.jpg" alt="Cây phân loại biến ngẫu nhiên rời rạc và liên tục" loading="lazy"><figcaption>Rời rạc là các "cột" tách biệt; liên tục là một đường cong trơn.</figcaption></figure>
+<figure><img src="img/c6-12.jpg" alt="Cây các phân phối xác suất: Binomial, Poisson, Normal, Exponential" loading="lazy"><figcaption>Bản đồ các phân phối trong môn học.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">5.3</span>Phân phối xác suất, PDF và CDF</h3>
+<p>Một <b>phân phối xác suất rời rạc</b> là danh sách tất cả giá trị có thể của \(X\) cùng xác suất của từng giá trị (các giá trị loại trừ nhau và bao phủ hết). Hai điều kiện bắt buộc:</p>
+<div class="f">\[0\le P(x_i)\le 1 \qquad\text{và}\qquad \sum_{i=1}^{n}P(x_i)=1\]</div>
+<div class="grid">
+<div class="card"><h4>PDF: hàm xác suất</h4>\(P(X=x)\): xác suất tại đúng một giá trị. (Với biến rời rạc, sách còn gọi là PMF.)</div>
+<div class="card"><h4>CDF: hàm phân phối tích lũy</h4>\(F(x)=P(X\le x)\): cộng dồn xác suất từ giá trị nhỏ nhất đến \(x\). CDF luôn tăng dần và kết thúc ở 1.</div>
+</div>
+<div class="figs">
+<figure><img src="img/t5-16.jpg" alt="Hàm xác suất P(X=x) vẽ dạng cột trên trục số" loading="lazy"><figcaption>Hàm xác suất: mỗi giá trị trên trục số có một "cột" xác suất.</figcaption></figure>
+<figure><img src="img/c6-08.jpg" alt="Tung 2 đồng xu: bảng X, tần số, xác suất và biểu đồ" loading="lazy"><figcaption>Tung 2 đồng xu, X = số mặt ngửa: P(0)=0.25, P(1)=0.50, P(2)=0.25.</figcaption></figure>
+<figure><img src="img/t5-20.jpg" alt="Biểu đồ cột phân phối tổng hai xúc xắc, đỉnh ở 7" loading="lazy"><figcaption>Tổng hai xúc xắc: P(2)=1/36 tăng dần đến P(7)=6/36 rồi giảm về P(12)=1/36.</figcaption></figure>
+<figure><img src="img/t5-24.jpg" alt="PDF và CDF của một xúc xắc" loading="lazy"><figcaption>Một xúc xắc: PDF đều 1/6, CDF bậc thang 1/6, 2/6, …, 6/6.</figcaption></figure>
+<figure><img src="img/t5-25.jpg" alt="PDF và CDF tổng hai xúc xắc" loading="lazy"><figcaption>Tổng hai xúc xắc: PDF hình tháp, CDF hình chữ S bậc thang.</figcaption></figure>
+</div>
+<div class="tip"><b>Đọc biến cố bằng CDF.</b> \(P(X\le a)=F(a)\); \(P(X<a)=F(a-1)\); \(P(X\ge a)=1-F(a-1)\); \(P(X>a)=1-F(a)\). Chỉ \(P(X\le a)\) là giá trị trực tiếp của CDF.</div>
+
+<h3><span class="n">5.4</span>Hàm của biến ngẫu nhiên</h3>
+<div class="two"><div>
+<p>Nếu \(Y=g(X)\) thì \(Y\) <b>cũng là biến ngẫu nhiên</b>, vì nó vẫn gán một con số cho mỗi kết quả. Ví dụ đổi chiều cao từ inch sang cm: \(g(X)=2.54X\).</p>
+<p>Ví dụ trong bài: \(P_X(x)=\tfrac19\) với \(x\) nguyên trong \([-4,4]\).</p>
+<ul>
+<li>\(Z=2X+1\): mỗi giá trị \(-7,-5,\dots,9\) vẫn có xác suất \(\tfrac19\). Phân phối "giãn" ra nhưng không đổi chiều cao các cột.</li>
+<li>\(Y=|X|\): \(-k\) và \(k\) gộp lại, nên \(P(Y=0)=\tfrac19\) còn \(P(Y=k)=\tfrac29\) với \(k=1,\dots,4\).</li>
+</ul>
+</div><div>
+<figure><img src="img/t5-30.jpg" alt="Phân phối của X và của Z=2X+1" loading="lazy"><figcaption>Z = 2X + 1: mỗi cột của X được dời sang giá trị mới.</figcaption></figure>
+<figure><img src="img/t5-31.jpg" alt="Phân phối của X và của Y=|X|" loading="lazy"><figcaption>Y = |X|: hai giá trị đối nhau gộp chung một cột cao 2/9.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">5.5</span>Kỳ vọng E(X)</h3>
+<div class="f">\[E(X)=\mu=\sum_i x_i\,P(x_i)\]<small>Còn gọi là trung bình có trọng số (weighted average) của các giá trị.</small></div>
+<ul>
+<li>\(E(X)\) đo <b>vị trí trung tâm</b>. Nghĩa: trung bình của \(X\) khi lặp lại phép thử <b>rất nhiều lần</b>, không phải giá trị "mong đợi" xuất hiện ở một lần.</li>
+<li>Xúc xắc cân đối: \(E(X)=1\cdot\tfrac16+2\cdot\tfrac16+\dots+6\cdot\tfrac16=3.5\), dù không bao giờ tung ra 3.5.</li>
+<li>Trò chơi được \(+10\) hoặc mất \(10\) với xác suất 0.5 mỗi bên: \(E=0\). Nếu xác suất mất là 0.6: \(E=10(0.4)+(-10)(0.6)=-2\).</li>
+</ul>
+<div class="grid">
+<div class="card"><h4>Tính chất của E</h4>
+\(E[c]=c\)<br>\(E[cX]=cE[X]\)<br>\(E[aX+b]=aE[X]+b\)<br>\(E[X+Y]=E[X]+E[Y]\) (luôn đúng)<br>\(E[X_1+\dots+X_n]=E[X_1]+\dots+E[X_n]\)<br>\(E[XY]=E[X]E[Y]\) chỉ khi \(X,Y\) độc lập</div>
+<div class="card"><h4>Mẹo lập bảng</h4>Kẻ cột \(x\), \(P(x)\), \(xP(x)\). Cộng cột cuối được \(E(X)\). Thêm cột \(x^2P(x)\) để tính luôn phương sai bằng công thức rút gọn.</div>
+</div>
+
+<h3><span class="n">5.6</span>Phương sai và độ lệch chuẩn</h3>
+<p>Ba trò chơi cùng kỳ vọng 0: \(X=0\) chắc chắn; \(Y=\pm1\); \(Z=\pm100\) (mỗi bên xác suất ½). Kỳ vọng giống nhau nhưng mức "rủi ro" khác hẳn. Phương sai đo độ phân tán quanh kỳ vọng.</p>
+<div class="two"><div>
+<div class="f">\[\operatorname{Var}(X)=\sigma^2=E\big[(X-\mu)^2\big]=\sum_i (x_i-\mu)^2P(x_i)\]
+\[\operatorname{Var}(X)=E[X^2]-\big(E[X]\big)^2\qquad \sigma=\sqrt{\operatorname{Var}(X)}\]</div>
+<div class="card"><h4>Tính chất của Var</h4>
+\(\operatorname{Var}(c)=0\)<br>
+\(\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)\) (hằng số \(b\) không làm đổi độ phân tán)<br>
+\(X,Y\) độc lập: \(\operatorname{Var}(X+Y)=\operatorname{Var}(X-Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)\)<br>
+<small>Độc lập khi và chỉ khi \(P(X\cap Y)=P(X)P(Y)\) với mọi giá trị.</small></div>
+</div><div>
+<figure><img src="img/c6-11.jpg" alt="Bảng tính độ lệch chuẩn số mặt ngửa khi tung 2 đồng xu" loading="lazy"><figcaption>Tung 2 đồng xu: σ² = 0.50, σ = √0.50 = 0.707.</figcaption></figure>
+</div></div>
+<div class="warn"><b>Chú ý số liệu trong bài giảng.</b> Ví dụ phương sai xúc xắc: tổng cột cuối là \(17.5/6\), nên \(\operatorname{Var}(X)=\tfrac{35}{12}\approx 2.917\) (σ ≈ 1.708), không phải 3.5 như dòng kết luận của bảng. 3.5 là kỳ vọng. Ngoài ra, với \(X,Y\) độc lập thì \(\operatorname{Var}(X-Y)\) vẫn là <b>cộng</b> hai phương sai, không trừ.</div>
+
+<h3><span class="n">5.7</span>Mẫu (thống kê mô tả) khác biến ngẫu nhiên (xác suất) thế nào?</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Mẫu (descriptive statistics)</th><th>Biến ngẫu nhiên (probability theory)</th></tr></thead><tbody>
+<tr><td>Mô tả gì</td><td>Dữ liệu quan sát được từ một mẫu</td><td>Mô hình lý thuyết của các kết quả có thể xảy ra</td></tr>
+<tr><td>Ký hiệu trung bình</td><td>\(\bar x\)</td><td>\(E(X)\) hoặc \(\mu\)</td></tr>
+<tr><td>Ký hiệu phương sai</td><td>\(s^2\)</td><td>\(\operatorname{Var}(X)\) hoặc \(\sigma^2\)</td></tr>
+<tr><td>Tính từ</td><td>Giá trị dữ liệu thực tế</td><td>Phân phối xác suất</td></tr>
+<tr><td>Ý nghĩa</td><td>Trung bình thực nghiệm của mẫu</td><td>Trung bình lý thuyết khi lặp lại rất nhiều lần</td></tr>
+</tbody></table></div>
+
+<h3><span class="n">5.8</span>Phân phối đều rời rạc (Uniform)</h3>
+<div class="two"><div>
+<p>Biến nhận <b>hữu hạn giá trị nguyên</b> từ \(a\) đến \(b\), và <b>mọi giá trị đồng khả năng</b>. Ví dụ: tung xúc xắc, xổ số có \(n\) kết quả như nhau.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Uniform</th><th>Công thức</th></tr></thead><tbody>
+<tr><td>Tham số</td><td>\(a\) = cận dưới, \(b\) = cận trên</td></tr>
+<tr><td>PDF</td><td>\(P(X=x)=\dfrac{1}{b-a+1}\)</td></tr>
+<tr><td>CDF</td><td>\(P(X\le x)=\dfrac{x-a+1}{b-a+1}\)</td></tr>
+<tr><td>Miền giá trị</td><td>\(x=a,a+1,\dots,b\)</td></tr>
+<tr><td>Trung bình</td><td>\(E(X)=\dfrac{a+b}{2}\)</td></tr>
+<tr><td>Độ lệch chuẩn</td><td>\(\sigma=\sqrt{\dfrac{(b-a+1)^2-1}{12}}\)</td></tr>
+<tr><td>Excel</td><td><code>=RANDBETWEEN(a,b)</code></td></tr>
+</tbody></table></div>
+</div><div>
+<figure><img src="img/t5-24.jpg" alt="PDF đều và CDF bậc thang của xúc xắc" loading="lazy"><figcaption>Uniform với a = 1, b = 6: các cột PDF cao bằng nhau.</figcaption></figure>
+<figure><img src="img/c8-07.jpg" alt="Phân phối đều của tuổi 18, 20, 22, 24" loading="lazy"><figcaption>Một ví dụ Uniform khác (sẽ gặp lại ở Topic 7): tuổi 18, 20, 22, 24, mỗi giá trị xác suất 0.25.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">5.9</span>Phân phối nhị thức (Binomial)</h3>
+<div class="two"><div>
+<h4>Phép thử Bernoulli</h4>
+<p>Phép thử chỉ có <b>2 kết quả</b>: "thành công" (\(X=1\), sự kiện ta quan tâm) và "thất bại" (\(X=0\)). \(P(\text{success})=\pi\), \(P(\text{failure})=1-\pi\). Hai loại kết quả loại trừ nhau và bao phủ hết.</p>
+<h4>Điều kiện để là Binomial</h4>
+<ul>
+<li>Số lần thử \(n\) <b>cố định</b>.</li>
+<li>Mỗi lần thử chỉ có 2 kết quả.</li>
+<li>\(\pi\) <b>không đổi</b> qua các lần thử.</li>
+<li>Các lần thử <b>độc lập</b> (tổng thể vô hạn lấy không hoàn lại, hoặc hữu hạn lấy có hoàn lại).</li>
+</ul>
+<p>\(X\) = số lần thành công trong \(n\) lần, \(X=0,1,\dots,n\).</p>
+<p><b>Ứng dụng:</b> số chip lỗi trong một lô, số khách mua hàng trên 100 lượt xem Shopee, số cử tri đồng ý, số gói hàng bị hỏng.</p>
+</div><div>
+<div class="f">\[P(X=x)=\frac{n!}{x!\,(n-x)!}\,\pi^{x}(1-\pi)^{n-x}\]
+<small>\(\dfrac{n!}{x!(n-x)!}={}_nC_x\): số cách chọn \(x\) vị trí thành công trong \(n\) lần. Quy ước \(0!=1\).</small></div>
+<div class="f">\[\mu=E(X)=n\pi\qquad \sigma^2=n\pi(1-\pi)\qquad \sigma=\sqrt{n\pi(1-\pi)}\]</div>
+<div class="tip"><b>Tổ hợp.</b> Chọn 3 vị kem từ 31 vị: \({}_{31}C_3=\dfrac{31!}{3!\,28!}=\dfrac{31\cdot30\cdot29}{3\cdot2\cdot1}=4495\).</div>
+<div class="tip"><b>Ví dụ mẫu.</b> Xác suất một khách mua bảo hành mở rộng là \(\pi=0.35\). Trong 10 khách tiếp theo, \(P(X=3)=\tfrac{10!}{3!\,7!}(0.35)^3(0.65)^7=120(0.042875)(0.04902)=0.2522\).<br><small>Trong bài giảng có chỗ ghi nhầm \(\pi=0.05\); đúng là 0.35.</small></div>
+</div></div>
+<h4>Hình dạng phụ thuộc vào π và n</h4>
+<div class="figs">
+<figure><img src="img/t5-65.jpg" alt="Năm biểu đồ binomial với pi 0.1, 0.2, 0.5, 0.8, 0.9" loading="lazy"><figcaption>π &lt; 0.5: lệch phải. π = 0.5: đối xứng. π &gt; 0.5: lệch trái.</figcaption></figure>
+<figure><img src="img/c6-26.jpg" alt="Ví dụ n=5 với pi 0.1 và 0.5 cùng mean và sd" loading="lazy"><figcaption>n = 5: π = 0.1 có μ = 0.5, σ = 0.6708; π = 0.5 có μ = 2.5, σ = 1.118.</figcaption></figure>
+<figure><img src="img/c6-23.jpg" alt="Bảng tra binomial với n=10" loading="lazy"><figcaption>Tra bảng binomial: n = 10, π = 0.35, x = 3 cho 0.2522. Khi π &gt; 0.5 thì đọc nhãn ở đáy và cột bên phải.</figcaption></figure>
+</div>
+<h4>Biến cố gộp (compound events)</h4>
+<div class="two"><div>
+<p>Biến cố viết bằng bất đẳng thức thì <b>cộng các xác suất đơn lẻ</b>, hoặc dùng <b>phần bù</b> cho nhanh.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Câu chữ</th><th>Ký hiệu</th><th>Cách tính nhanh</th></tr></thead><tbody>
+<tr><td>At least 2 (ít nhất)</td><td>\(P(X\ge2)\)</td><td>\(1-P(0)-P(1)\)</td></tr>
+<tr><td>More than 2 (nhiều hơn)</td><td>\(P(X&gt;2)\)</td><td>\(1-P(X\le2)\)</td></tr>
+<tr><td>At most 2 / no more than 2</td><td>\(P(X\le2)\)</td><td>\(P(0)+P(1)+P(2)\)</td></tr>
+<tr><td>Fewer / less than 2</td><td>\(P(X&lt;2)\)</td><td>\(P(0)+P(1)\)</td></tr>
+<tr><td>At least 1</td><td>\(P(X\ge1)\)</td><td>\(1-P(0)\)</td></tr>
+</tbody></table></div>
+<p>Ví dụ: "ít hơn 3 trong 10 khách mua bảo hành" là \(P(X\le2)=0.0135+0.0725+0.1757=0.2617\).</p>
+<p>Excel: <code>=BINOM.DIST(x, n, π, 0)</code> cho \(P(X=x)\), thay 0 bằng 1 cho \(P(X\le x)\).</p>
+</div><div>
+<figure><img src="img/t5-69.jpg" alt="Sơ đồ at least two, fewer than two, fewer than 2 or more than 2" loading="lazy"><figcaption>Cộng các xác suất đơn lẻ trong vùng cần tìm.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">5.10</span>Phân phối Poisson</h3>
+<div class="two"><div>
+<p>Đếm <b>số lần một sự kiện xảy ra trong một đơn vị liên tục</b> (thời gian, quãng đường, diện tích, thể tích). Ví dụ: số khách đến ATM trong 1 phút, số cuộc gọi tổng đài trong 5 phút, số ổ gà trên 1 dặm đường, số chip chocolate trong một cái bánh.</p>
+<h4>Đặc điểm</h4>
+<ul>
+<li><b>Độc lập:</b> sự kiện này xảy ra không ảnh hưởng sự kiện khác.</li>
+<li><b>Tốc độ không đổi:</b> số sự kiện trung bình trên mỗi đơn vị là \(\lambda\) (lambda), giống nhau ở mọi đoạn cùng kích thước.</li>
+<li>\(\lambda\) <b>tỉ lệ thuận</b> với độ dài đơn vị: 1.7 khách/phút thì 3.4 khách/2 phút.</li>
+<li>Chỉ có <b>một tham số</b> \(\lambda\). Thường chọn đơn vị đủ ngắn để \(\lambda\) không lớn (thường \(\lambda&lt;20\)).</li>
+<li>\(X=0,1,2,\dots\) không có giới hạn trên (khác Binomial).</li>
+</ul>
+</div><div>
+<div class="f">\[P(X=x)=\frac{\lambda^{x}e^{-\lambda}}{x!}\]<small>\(e\approx 2.71828\) (bài giảng có chỗ gõ nhầm 2.761828).</small></div>
+<div class="f">\[E(X)=\mu=\lambda\qquad \sigma^2=\lambda\qquad \sigma=\sqrt{\lambda}\]<small>Trung bình bằng phương sai: dấu hiệu nhận ra Poisson.</small></div>
+<figure><img src="img/t5-73.jpg" alt="Dòng thời gian chia thành các đơn vị, mỗi đơn vị có số sự kiện khác nhau" loading="lazy"><figcaption>Mỗi đơn vị thời gian có số sự kiện khác nhau; X đếm số sự kiện trong một đơn vị.</figcaption></figure>
+</div></div>
+<div class="figs">
+<figure><img src="img/t5-77.jpg" alt="Đồ thị Poisson với lambda 1, 4, 10" loading="lazy"><figcaption>λ nhỏ: lệch phải mạnh. λ càng lớn càng gần đối xứng và dịch sang phải.</figcaption></figure>
+<figure><img src="img/c6-36.jpg" alt="Hình dạng Poisson với lambda 0.5 và 3" loading="lazy"><figcaption>Hình dạng chỉ phụ thuộc λ: λ = 0.50 và λ = 3.00.</figcaption></figure>
+<figure><img src="img/t5-78.jpg" alt="Ví dụ lũ lụt lambda bằng 1" loading="lazy"><figcaption>Lũ lớn trung bình 1 lần/năm (λ = 1): P(0) = P(1) = 0.368, P(2) = 0.184.</figcaption></figure>
+<figure><img src="img/t5-79.jpg" alt="Ví dụ số bàn thắng World Cup lambda 2.5" loading="lazy"><figcaption>World Cup trung bình 2.5 bàn/trận: đỉnh ở 2 bàn (0.257).</figcaption></figure>
+<figure><img src="img/c6-35.jpg" alt="Bảng và biểu đồ Poisson lambda 0.5" loading="lazy"><figcaption>λ = 0.50: P(X = 2) = 0.0758.</figcaption></figure>
+<figure><img src="img/t5-81.jpg" alt="Tra bảng Poisson và hàm Excel POISSON" loading="lazy"><figcaption>Ba cách: công thức, bảng Poisson, hoặc Excel <code>=POISSON.DIST(x, λ, 0)</code> (0 cho PDF, 1 cho CDF).</figcaption></figure>
+</div>
+
+<h3><span class="n">5.11</span>Nhận dạng nhanh Binomial hay Poisson</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Binomial</th><th>Poisson</th></tr></thead><tbody>
+<tr><td>Đề cho</td><td>\(n\) lần thử và tỉ lệ \(\pi\) (%, "out of")</td><td>Trung bình \(\lambda\) "per minute / per hour / per meter"</td></tr>
+<tr><td>Giá trị X</td><td>\(0,1,\dots,n\) (có trần)</td><td>\(0,1,2,\dots\) (không trần)</td></tr>
+<tr><td>Trung bình</td><td>\(n\pi\)</td><td>\(\lambda\)</td></tr>
+<tr><td>Phương sai</td><td>\(n\pi(1-\pi)\) (nhỏ hơn trung bình)</td><td>\(\lambda\) (bằng trung bình)</td></tr>
+<tr><td>Excel</td><td><code>BINOM.DIST</code></td><td><code>POISSON.DIST</code></td></tr>
+</tbody></table></div>
+
+<div class="ex">
+<h3><span class="n">✎</span>Bài tập tự luyện Topic 5</h3>
+<p class="sub">Không kèm đáp án. Làm xong có thể đối chiếu bằng Excel (<code>BINOM.DIST</code>, <code>POISSON.DIST</code>).</p>
+<div class="grp">Biến ngẫu nhiên và phân phối</div>
+<ol>
+<li>Tung đồng xu 3 lần. (i) Viết không gian mẫu. (ii) Gọi X là số mặt ngửa. (iii) Lập hàm xác suất P(X = x) bằng cách ánh xạ từ không gian mẫu sang số thực.</li>
+<li>Bảng nào dưới đây <b>không thể</b> là phân phối xác suất? Với bảng hợp lệ, viết CDF.<br>X: P(0)=0.8, P(1)=0.2 &nbsp;|&nbsp; Y: P(1)=0.05, P(2)=0.15, P(3)=0.25, P(4)=0.40, P(5)=0.10 &nbsp;|&nbsp; Z: P(50)=0.30, P(60)=0.60, P(70)=0.20</li>
+<li>Số bệnh nhân chấn thương đầu ở phòng cấp cứu ca đêm: x = 0, 1, 2, 3, 4, 5 với P(x) = 0.05, 0.30, 0.25, 0.20, 0.15, 0.05. Tìm (i) P(X = 1); (ii) P(X ≥ 3); (iii) P(X ≤ 3); (iv) P(X &lt; 4); (v) biểu thức nào trong (i)–(iv) là một giá trị của CDF?</li>
+<li>Với cùng bảng trên: tính trung bình và độ lệch chuẩn, rồi mô tả hình dạng phân phối.</li>
+<li>Số cuộc gọi khẩn cấp ngày Chủ nhật: x = 0, 1, 2, 3, 4, 5 với P(x) = 0.05, 0.10, 0.30, 0.25, 0.20, 0.10. Tính E(X).</li>
+<li>Công ty xây dựng đấu thầu 3 công trình lãi 10, 20 và 40 (nghìn USD) với xác suất thắng lần lượt 0.2, 0.8 và 0.3. Tổng lợi nhuận kỳ vọng là bao nhiêu?</li>
+<li>Tính lãi/lỗ kỳ vọng của một vé xổ số (dùng bảng cơ cấu giải thưởng của một tờ vé số bất kỳ).</li>
+<li>Tính phương sai của X = 0 (xác suất 1); Y = ±1 (mỗi bên ½); Z = ±100 (mỗi bên ½). Nhận xét.</li>
+<li>Công ty bảo hiểm sinh viên chi trả tối đa 500 cho tai nạn, xác suất phải chi tối đa là 0.01. Phải thu phí bao nhiêu để lãi 25 USD mỗi hợp đồng?</li>
+<li>Tuổi nhân viên một công ty phân phối đều từ 20 đến 60. Tìm trung bình và độ lệch chuẩn.</li>
+</ol>
+<div class="grp">Binomial</div>
+<ol start="11">
+<li>Tính xác suất binomial: (i) X = 6, n = 0, π = 0.90 (đề gốc ghi như vậy, thử nghĩ xem có hợp lệ không); (ii) X = 0, n = 6, π = 0.20; (iii) X = 9, n = 9, π = 0.80.</li>
+<li>Tìm trung bình và độ lệch chuẩn: (i) n = 8, π = 0.10; (ii) n = 10, π = 0.40; (iii) n = 12, π = 0.50.</li>
+<li>Tính: (i) P(X ≤ 3), n = 8, π = 0.20; (ii) P(X &gt; 7), n = 10, π = 0.50; (iii) P(X &lt; 3), n = 6, π = 0.70.</li>
+<li>Khách sạn có 20% khách trả bằng Momo. Trong 10 khách tiếp theo: (i) không ai trả bằng Momo; (ii) ít nhất 2; (iii) ít hơn 3; (iv) số khách kỳ vọng; (v) độ lệch chuẩn.</li>
+<li>Xe bánh mì ở TP.HCM: 15% khách xin "nhiều ớt". Với 12 khách liên tiếp: (1) đúng 3 khách xin thêm ớt; (2) nhiều nhất 2 khách; (3) ít nhất 1 khách.</li>
+<li>Đại học Oxnard còn 65 chỗ MBA. Trước đây 75% người được nhận thực sự nhập học. Trường nhận 80 người. Xác suất hơn 65 người nhập học là bao nhiêu? (Gợi ý: X = 0, 1, …, 80.)</li>
+</ol>
+<div class="grp">Poisson</div>
+<ol start="17">
+<li>Nêu trung bình, độ lệch chuẩn rồi tính: (a) P(X = 6), λ = 4; (b) P(X = 10), λ = 12; (c) P(X = 4), λ = 7.</li>
+<li>Tính: (a) P(X ≤ 3), λ = 4.3; (b) P(X &gt; 7), λ = 5.2; (c) P(X &lt; 4), λ = 2.7.</li>
+<li>Highland Coffee sáng thứ Năm (9–10 giờ) có trung bình 1.7 khách/phút. Xác suất nhiều nhất 2 khách đến trong một phút?</li>
+<li>Xe Toyota 2022 có trung bình 1.7 lỗi mỗi xe. Chọn ngẫu nhiên một xe, tìm xác suất: (a) ít nhất một lỗi; (b) không lỗi; (c) hơn ba lỗi.</li>
+<li>Trung tâm L.L. Bean xử lý được 5 đơn/phút; đơn đến trung bình 3.5 đơn/phút (ca 9–12 giờ). Xác suất hơn 5 đơn đến trong một phút?</li>
+<li>Thép cán trung bình 0.01 lỗi/mét. Toyota từ chối lô 500 mét nếu kiểm tra thấy hơn 10 lỗi. Xác suất lô bị từ chối? (Gợi ý: đổi λ cho 500 mét.)</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ======================= TOPIC 6 ======================= -->
+<section class="topic t6" id="t6">
+<div class="band"><div class="wrap">
+<span class="tag">Topic 6</span>
+<h2>Phân phối xác suất liên tục và phân phối chuẩn</h2>
+<p>Với biến liên tục, xác suất là diện tích dưới đường cong. Mọi bài toán phân phối chuẩn đều quy về Z rồi tra bảng, theo cả hai chiều: từ X ra xác suất và từ xác suất ra X.</p>
+</div></div>
+<div class="wrap">
+
+<h3><span class="n">6.1</span>Biến ngẫu nhiên liên tục</h3>
+<div class="two"><div>
+<ul>
+<li>Nhận <b>bất kỳ giá trị nào trên một khoảng</b> (continuum), chỉ phụ thuộc độ chính xác của dụng cụ đo: độ dày, thời gian hoàn thành, nhiệt độ, chiều cao.</li>
+<li>Giữa hai điểm bất kỳ luôn có điểm khác (khoảng chia vô hạn).</li>
+<li><b>Xác suất = diện tích dưới đường cong</b> \(f(X)\): \(P(a&lt;X&lt;b)\) là phần diện tích giữa \(a\) và \(b\).</li>
+<li>Xác suất tại <b>một điểm bằng 0</b>: \(P(X=a)=0\). Vì vậy \(P(X&lt;a)=P(X\le a)\), dấu &lt; hay ≤ không quan trọng (khác hẳn rời rạc).</li>
+<li>Tổng diện tích dưới đường cong bằng 1.</li>
+</ul>
+</div><div>
+<figure><img src="img/c7-12.jpg" alt="Diện tích tô dưới đường cong giữa a và b" loading="lazy"><figcaption>P(a &lt; X &lt; b) là diện tích tô màu; xác suất tại một điểm bằng 0.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">6.2</span>Phân phối chuẩn (Normal)</h3>
+<div class="two"><div>
+<ul>
+<li>Hình <b>chuông</b>, <b>đối xứng</b> qua \(\mu\).</li>
+<li><b>Mean = Median = Mode</b>.</li>
+<li>\(\mu\) quyết định <b>vị trí</b>: đổi \(\mu\) thì đường cong dịch trái/phải.</li>
+<li>\(\sigma\) quyết định <b>độ rộng</b>: \(\sigma\) lớn thì chuông thấp và bè ra.</li>
+<li>Hai đuôi kéo dài tới \(\pm\infty\) nhưng không bao giờ chạm trục.</li>
+<li>Nửa diện tích (0.5) nằm bên trái \(\mu\), nửa bên phải.</li>
+</ul>
+<div class="f">\[f(X)=\frac{1}{\sqrt{2\pi}\,\sigma}\,e^{-\frac12\left(\frac{X-\mu}{\sigma}\right)^2}\]<small>Không cần tính tay công thức này; ta dùng bảng Z.</small></div>
+</div><div>
+<figure><img src="img/c7-04.jpg" alt="Đường cong chuẩn hình chuông với mu và sigma" loading="lazy"><figcaption>Hình chuông đối xứng, mean = median = mode.</figcaption></figure>
+<figure><img src="img/c7-05.jpg" alt="Thay đổi sigma làm chuông rộng hơn, thay đổi mu làm dịch" loading="lazy"><figcaption>Đổi μ thì dịch; đổi σ thì co giãn.</figcaption></figure>
+<figure><img src="img/c7-13.jpg" alt="Tổng diện tích bằng 1, mỗi nửa 0.5" loading="lazy"><figcaption>Tổng diện tích bằng 1; mỗi nửa bằng 0.5.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">6.3</span>Chuẩn hóa: phân phối Z</h3>
+<div class="two"><div>
+<p>Mọi phân phối chuẩn đều đổi được về <b>phân phối chuẩn tắc Z</b> với trung bình 0 và độ lệch chuẩn 1. Đơn vị của Z là "số độ lệch chuẩn".</p>
+<div class="f">\[Z=\frac{X-\mu}{\sigma}\qquad\Longleftrightarrow\qquad X=\mu+Z\sigma\]</div>
+<ul>
+<li>Z âm: X nằm dưới trung bình. Z dương: X nằm trên trung bình.</li>
+<li>Ví dụ: \(\mu=100,\ \sigma=50,\ X=200\Rightarrow Z=\tfrac{200-100}{50}=2.0\): X cao hơn trung bình 2 độ lệch chuẩn.</li>
+<li>Hình dạng phân phối giữ nguyên, chỉ đổi thang đo.</li>
+</ul>
+<div class="f">\[f(Z)=\frac{1}{\sqrt{2\pi}}e^{-\frac12 Z^2}\]</div>
+</div><div>
+<figure><img src="img/c7-08.jpg" alt="Phân phối chuẩn tắc Z với mean 0, sd 1" loading="lazy"><figcaption>Z: mean = 0, SD = 1.</figcaption></figure>
+<figure><img src="img/c7-11.jpg" alt="So sánh đơn vị X và Z: 100 tương ứng 0, 200 tương ứng 2" loading="lazy"><figcaption>X = 100 ứng với Z = 0; X = 200 ứng với Z = 2.0.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">6.4</span>Tra bảng Z và máy tính</h3>
+<div class="two"><div>
+<p>Có <b>hai loại bảng Z</b>; xem kỹ hình trên đầu bảng trước khi tra:</p>
+<div class="grid">
+<div class="card"><h4>Bảng tích lũy</h4>Cho \(P(Z&lt;z)\), diện tích từ \(-\infty\) đến \(z\). Ví dụ \(P(Z&lt;2.00)=0.9772\).</div>
+<div class="card"><h4>Bảng từ 0 đến z</h4>Cho \(P(0&lt;Z&lt;z)\). Ví dụ \(P(0&lt;Z&lt;1.56)=0.4406\) (dòng 1.5, cột .06). Muốn ra tích lũy thì cộng thêm 0.5.</div>
+</div>
+<div class="f">
+\(P(Z&gt;z)=1-P(Z&lt;z)\)<br>
+\(P(a&lt;Z&lt;b)=P(Z&lt;b)-P(Z&lt;a)\)<br>
+\(P(Z&lt;-z)=P(Z&gt;z)=1-P(Z&lt;z)\) (đối xứng)</div>
+<div class="tip"><b>Casio fx-570ES/VN.</b> MODE → STAT → AC, sau đó SHIFT → 1 (STAT) → DISTR. Chọn <b>P(</b> cho diện tích bên trái \(P(Z&lt;z)\); <b>Q(</b> cho diện tích từ 0 đến \(z\); <b>R(</b> cho diện tích bên phải \(P(Z&gt;z)\). Nhập \(z\) rồi bấm =.</div>
+</div><div>
+<figure><img src="img/c7-14.jpg" alt="Bảng chuẩn tích lũy P(Z<2.00)=0.9772" loading="lazy"><figcaption>Bảng tích lũy: diện tích bên trái z.</figcaption></figure>
+<figure><img src="img/c7-15.jpg" alt="Tra bảng P(0<Z<1.56)=0.4406" loading="lazy"><figcaption>Bảng từ 0 đến z: dòng 1.5, cột .06 cho 0.4406.</figcaption></figure>
+<figure><img src="img/c7-16.jpg" alt="Hai kiểu bảng Z: P(Z<k) và P(0<Z<k)" loading="lazy"><figcaption>Hai kiểu bảng Z hay gặp.</figcaption></figure>
+<figure><img src="img/c7-27.jpg" alt="Hướng dẫn bấm máy Casio tính xác suất chuẩn" loading="lazy"><figcaption>Các bước bấm máy Casio.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">6.5</span>Ba dạng tính xác suất cơ bản</h3>
+<p>Ví dụ xuyên suốt: X = thời gian tải một file ảnh, \(\mu=8.0\), \(\sigma=5.0\). Với \(X=8.6\): \(Z=\tfrac{8.6-8.0}{5.0}=0.12\).</p>
+<div class="figs">
+<figure><img src="img/c7-18.jpg" alt="Đổi P(X<8.6) thành P(Z<0.12)" loading="lazy"><figcaption>Bên trái: P(X &lt; 8.6) = P(Z &lt; 0.12) = 0.5478.</figcaption></figure>
+<figure><img src="img/c7-21.jpg" alt="P(X>8.6)=1-0.5478=0.4522" loading="lazy"><figcaption>Bên phải: P(X &gt; 8.6) = 1 − 0.5478 = 0.4522.</figcaption></figure>
+<figure><img src="img/c7-24.jpg" alt="P(8<X<8.6) bằng P(0<Z<0.12)" loading="lazy"><figcaption>Ở giữa: P(8.0 &lt; X &lt; 8.6) = 0.5478 − 0.5000 = 0.0478.</figcaption></figure>
+</div>
+<div class="tip"><b>Luôn vẽ hình.</b> Vẽ chuông, đánh dấu \(\mu\) và giá trị cần tìm, tô vùng đề hỏi rồi mới chọn phép cộng/trừ. Phần lớn lỗi sai là lấy nhầm phía.</div>
+
+<h3><span class="n">6.6</span>Quy tắc thực nghiệm 68–95–99.7</h3>
+<div class="two"><div>
+<p>Với <b>mọi phân phối chuẩn</b> (chỉ đúng cho dạng chuông):</p>
+<ul>
+<li>Khoảng <b>68.27%</b> dữ liệu nằm trong \(\mu\pm1\sigma\).</li>
+<li>Khoảng <b>95.45%</b> nằm trong \(\mu\pm2\sigma\).</li>
+<li>Khoảng <b>99.73%</b> nằm trong \(\mu\pm3\sigma\).</li>
+</ul>
+</div><div>
+<figure><img src="img/c7-28.jpg" alt="68.27% trong mu cộng trừ 1 sigma" loading="lazy"><figcaption>μ ± 1σ chứa 68.27%.</figcaption></figure>
+<figure><img src="img/c7-29.jpg" alt="95.45% và 99.73%" loading="lazy"><figcaption>μ ± 2σ chứa 95.45%; μ ± 3σ chứa 99.73%.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">6.7</span>Bài toán ngược: biết xác suất, tìm X</h3>
+<div class="two"><div>
+<ol>
+<li>Đổi xác suất đề cho thành <b>diện tích bên trái</b>.</li>
+<li>Tra <b>ngược</b> bảng Z (tìm ô gần nhất trong thân bảng) để có \(z\).</li>
+<li>Đổi về X: \(X=\mu+z\sigma\).</li>
+</ol>
+<div class="tip"><b>Ví dụ.</b> 20% số lần tải nhanh hơn X: diện tích trái 0.20 cho \(z=-0.84\), nên \(X=8.0+(-0.84)(5.0)=3.80\) giây.</div>
+<div class="tip"><b>Budget Auto (tồn kho).</b> Nhu cầu trong thời gian chờ hàng ~ N(15, 6), đặt hàng khi còn 20 gallon.<br>
+Xác suất hết hàng: \(Z=\tfrac{20-15}{6}=0.83\), \(P(Z&gt;0.83)=1-0.7967=0.2033\).<br>
+Muốn xác suất hết hàng không quá 5%: \(z_{0.05}=1.645\), điểm đặt hàng \(X=15+1.645(6)=24.87\approx25\) gallon.</div>
+<div class="scroll"><table><thead><tr><th>Đuôi phải</th><th>0.10</th><th>0.05</th><th>0.025</th><th>0.01</th><th>0.005</th></tr></thead><tbody>
+<tr><td>z</td><td>1.28</td><td>1.645</td><td>1.96</td><td>2.33</td><td>2.576</td></tr>
+</tbody></table></div>
+</div><div>
+<figure><img src="img/c7-31.jpg" alt="Tra ngược bảng: diện tích 0.2000 cho z=-0.84" loading="lazy"><figcaption>Diện tích trái 0.2005 gần 0.20 nhất, ứng với z = −0.84.</figcaption></figure>
+<figure><img src="img/c7-37.jpg" alt="Diện tích bên phải 0.83 bằng 0.2033" loading="lazy"><figcaption>Xác suất hết hàng là đuôi phải từ z = 0.83.</figcaption></figure>
+<figure><img src="img/c7-40.jpg" alt="Tra bảng tìm z=1.645 cho diện tích 0.95" loading="lazy"><figcaption>Đuôi phải 0.05 nghĩa là diện tích trái 0.95, nằm giữa .9495 và .9505, nên z = 1.645.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">6.8</span>Xấp xỉ chuẩn cho Binomial</h3>
+<div class="two"><div>
+<p>Khi \(n\) lớn, tính binomial bằng tay rất mệt. Có thể dùng phân phối chuẩn nếu <b>cả ba</b> điều kiện đúng:</p>
+<div class="f">\(n&gt;20,\qquad n\pi&gt;5,\qquad n(1-\pi)&gt;5\)<small>Một số sách dùng \(n\pi&gt;10\) và \(n(1-\pi)&gt;10\).</small></div>
+<div class="f">\[\mu=n\pi\qquad\sigma=\sqrt{n\pi(1-\pi)}\qquad z=\frac{x\pm0.5-\mu}{\sigma}\]</div>
+<h4>Hiệu chỉnh liên tục (continuity correction)</h4>
+<p>Binomial là các cột rời; mỗi số nguyên \(x\) chiếm đoạn \([x-0.5,\ x+0.5]\). Hiệu chỉnh luôn <b>mở rộng</b> vùng cần tính.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Binomial</th><th>Dùng chuẩn với</th></tr></thead><tbody>
+<tr><td>\(P(X=a)\)</td><td>\(P(a-0.5&lt;X&lt;a+0.5)\)</td></tr>
+<tr><td>\(P(X\le a)\)</td><td>\(P(X&lt;a+0.5)\)</td></tr>
+<tr><td>\(P(X&lt;a)\)</td><td>\(P(X&lt;a-0.5)\)</td></tr>
+<tr><td>\(P(X\ge a)\)</td><td>\(P(X&gt;a-0.5)\)</td></tr>
+<tr><td>\(P(X&gt;a)\)</td><td>\(P(X&gt;a+0.5)\)</td></tr>
+</tbody></table></div>
+<div class="tip"><b>Coffee & Donut.</b> 60% khách gọi cà phê kèm donut; hỏi xác suất đúng 11 trong 15 khách gọi. \(\mu=9\), \(\sigma=1.897\), \(P(10.5\le X\le11.5)=P(0.79\le Z\le1.32)=0.4066-0.2852=0.1214\).</div>
+<div class="warn"><b>Lưu ý.</b> Ví dụ Coffee & Donut có \(n=15\), chưa đạt điều kiện \(n&gt;20\) của chính bài giảng. Giá trị binomial chính xác là 0.1268, nên kết quả xấp xỉ 0.1214 lệch một chút.</div>
+</div><div>
+<figure><img src="img/c7-44.jpg" alt="Binomial tiến gần phân phối chuẩn khi n tăng: n=4, 16, 64" loading="lazy"><figcaption>n = 4, 16, 64 với π = 0.5: n càng lớn, binomial càng giống chuông.</figcaption></figure>
+<figure><img src="img/c7-47.jpg" alt="Hiệu chỉnh liên tục: hơn 17 mặt ngửa trong 32 lần là X>17.5" loading="lazy"><figcaption>"Hơn 17 mặt ngửa trong 32 lần tung": ranh giới nằm giữa 17 và 18, nên dùng P(X &gt; 17.5).</figcaption></figure>
+</div></div>
+
+<div class="ex">
+<h3><span class="n">✎</span>Tự luyện Topic 6</h3>
+<p class="sub">Không kèm đáp án. Làm lại các ví dụ trong bài mà không nhìn lời giải, rồi trả lời các câu hỏi khái niệm.</p>
+<ol>
+<li>X ~ N(100, 50). Tìm Z ứng với X = 200, X = 25 và X = 100.</li>
+<li>X ~ N(8, 5) (thời gian tải file). Tính P(X &lt; 8.6), P(X &gt; 8.6) và P(8.0 &lt; X &lt; 8.6). (Bài giảng cho 5 phút cho câu cuối.)</li>
+<li>Với cùng phân phối, giá trị X nào để 20% số lần tải ngắn hơn X?</li>
+<li>Budget Auto: nhu cầu ~ N(15, 6). Tính xác suất hết hàng khi đặt hàng ở mức 20 gallon. Nếu quản lý Pep Zone muốn xác suất hết hàng không quá 0.05 thì điểm đặt hàng là bao nhiêu?</li>
+<li>Một công ty donut nói 60% khách gọi kèm cà phê. Dùng xấp xỉ chuẩn tính xác suất đúng 11 trong 15 khách gọi cà phê. Kiểm tra điều kiện trước khi dùng.</li>
+<li>Hơn 17 mặt ngửa trong 32 lần tung đồng xu cân đối: viết lại thành bài toán chuẩn có hiệu chỉnh liên tục rồi tính.</li>
+<li>Câu hỏi khái niệm: (a) Tại sao P(X = a) = 0 với biến liên tục? (b) Đổi σ thì đồ thị thay đổi thế nào? (c) Bảng Z bạn dùng là bảng tích lũy hay bảng từ 0 đến z, và đổi qua lại thế nào?</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ======================= TOPIC 7 ======================= -->
+<section class="topic t7" id="t7">
+<div class="band"><div class="wrap">
+<span class="tag">Topic 7</span>
+<h2>Phân phối mẫu và khoảng tin cậy</h2>
+<p>Trung bình mẫu x̄ và tỉ lệ mẫu p thay đổi từ mẫu này sang mẫu khác, nên chúng có phân phối riêng. Biết phân phối đó thì dựng được khoảng tin cậy và tính được cỡ mẫu cần thiết.</p>
+</div></div>
+<div class="wrap">
+
+<h3><span class="n">7.1</span>Vì sao lấy mẫu và các loại mẫu</h3>
+<div class="two"><div>
+<ul>
+<li>Lấy mẫu <b>nhanh hơn</b> và <b>rẻ hơn</b> điều tra toàn bộ (census); phân tích mẫu cũng gọn và thực tế hơn.</li>
+<li><b>Mẫu xác suất (probability sample):</b> phần tử được chọn theo xác suất đã biết. Gồm: ngẫu nhiên đơn giản (simple random), hệ thống (systematic), phân tầng (stratified), cụm (cluster).</li>
+<li><b>Ngẫu nhiên đơn giản:</b> mọi phần tử trong khung mẫu có cơ hội như nhau. Có thể lấy <b>có hoàn lại</b> (phần tử được trả lại khung) hoặc <b>không hoàn lại</b>. Chọn bằng bảng số ngẫu nhiên hoặc máy tính.</li>
+</ul>
+</div><div>
+<figure><img src="img/c8-03.jpg" alt="Các loại mẫu xác suất" loading="lazy"><figcaption>Bốn loại mẫu xác suất.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">7.2</span>Phân phối mẫu (sampling distribution)</h3>
+<p><b>Phân phối mẫu</b> là phân phối xác suất của tất cả giá trị có thể của một thống kê (như \(\bar x\)) với các mẫu cùng cỡ \(n\) lấy từ một tổng thể. Ví dụ tuổi trung bình của lớp: mẫu cho trung bình cao nhất hay thấp nhất đều ít khả năng; giá trị ở giữa, gần trung bình thật, khả năng cao hơn.</p>
+<div class="tip"><b>Ví dụ N = 4.</b> Tuổi A, B, C, D là 18, 20, 22, 24. Tổng thể đều: \(\mu=21\), \(\sigma=2.24\). Lấy mọi mẫu \(n=2\) có hoàn lại được 16 mẫu. 16 trung bình mẫu có \(\mu_{\bar x}=21\) (bằng \(\mu\)) và \(\sigma_{\bar x}=1.58\) (nhỏ hơn \(\sigma\)). Phân phối của \(\bar x\) không còn đều mà dồn về giữa.</div>
+<div class="figs">
+<figure><img src="img/c8-07.jpg" alt="Tổng thể đều 18,20,22,24 với mu 21, sigma 2.24" loading="lazy"><figcaption>Tổng thể: phân phối đều.</figcaption></figure>
+<figure><img src="img/c8-08.jpg" alt="16 mẫu cỡ 2 và 16 trung bình mẫu" loading="lazy"><figcaption>16 mẫu có thể và trung bình của từng mẫu.</figcaption></figure>
+<figure><img src="img/c8-09.jpg" alt="Phân phối của trung bình mẫu, hình tháp" loading="lazy"><figcaption>Phân phối của x̄: không đều, đỉnh ở 21.</figcaption></figure>
+</div>
+
+<h3><span class="n">7.3</span>Sai số chọn mẫu và sai số chuẩn</h3>
+<div class="two"><div>
+<div class="f">\[\text{Sampling error}=\bar x-\mu\]<small>Mẫu ngẫu nhiên thay đổi, nên ước lượng cũng là biến ngẫu nhiên.</small></div>
+<div class="f">\[\mu_{\bar x}=\mu\qquad \sigma_{\bar x}=\frac{\sigma}{\sqrt n}\qquad z=\frac{\bar x-\mu}{\sigma/\sqrt n}\]<small>\(\sigma_{\bar x}\) là <b>standard error of the mean</b>: độ lệch chuẩn của mọi trung bình mẫu cỡ \(n\). Giả định lấy có hoàn lại, hoặc không hoàn lại từ tổng thể vô hạn.</small></div>
+<ul>
+<li>\(n\) tăng thì \(\sigma_{\bar x}\) giảm: trung bình mẫu dao động ít hơn.</li>
+<li>Tổng thể chuẩn thì phân phối của \(\bar x\) cũng chuẩn, với mọi \(n\).</li>
+</ul>
+<div class="tip"><b>Khoảng chứa 95% trung bình mẫu.</b> \(\mu=368,\ \sigma=15,\ n=25\): \(\mu\pm1.96\tfrac{\sigma}{\sqrt n}=368\pm1.96(3)\), tức từ 362.12 đến 373.88.</div>
+</div><div>
+<figure><img src="img/c8-14.jpg" alt="Tính chất phân phối mẫu: n tăng thì sai số chuẩn giảm" loading="lazy"><figcaption>Trung bình của x̄ bằng μ; n càng lớn chuông càng hẹp.</figcaption></figure>
+<figure><img src="img/c8-15.jpg" alt="95% trung bình mẫu nằm giữa hai đuôi 2.5%" loading="lazy"><figcaption>95% ở giữa, mỗi đuôi 2.5%, nên z = ±1.96.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">7.4</span>Định lý giới hạn trung tâm (CLT)</h3>
+<div class="two"><div>
+<p>Dù tổng thể <b>không chuẩn</b>, phân phối của \(\bar x\) vẫn <b>xấp xỉ chuẩn</b> khi \(n\) đủ lớn, với \(\mu_{\bar x}=\mu\) và \(\sigma_{\bar x}=\sigma/\sqrt n\).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Hình dạng tổng thể</th><th>Cỡ mẫu cần</th></tr></thead><tbody>
+<tr><td>Chuẩn</td><td>Mọi \(n\): \(\bar x\) luôn chuẩn</td></tr>
+<tr><td>Đối xứng (ví dụ đều)</td><td>\(n\ge15\) thường đủ</td></tr>
+<tr><td>Không rõ / lệch</td><td>\(n\ge30\)</td></tr>
+</tbody></table></div>
+<div class="tip"><b>Ví dụ.</b> \(n=36,\ \mu=8,\ \sigma=3\), không rõ hình dạng tổng thể. Vì \(n&gt;30\) nên \(\bar x\) xấp xỉ chuẩn với \(\sigma_{\bar x}=3/\sqrt{36}=0.5\). \(P(7.8\le\bar x\le8.2)=P(-0.4\le Z\le0.4)=0.6554-0.3446=0.3108\).</div>
+</div><div>
+<figure><img src="img/c8-17.jpg" alt="CLT: phân phối mẫu thành chuẩn khi n lớn" loading="lazy"><figcaption>n đủ lớn thì phân phối mẫu thành chuẩn, bất kể tổng thể.</figcaption></figure>
+<figure><img src="img/c8-19.jpg" alt="Tổng thể đều, tam giác, chuẩn, lệch đều cho phân phối x bar chuẩn" loading="lazy"><figcaption>Tổng thể đều, tam giác, chuẩn hay lệch: x̄ đều tiến về chuông.</figcaption></figure>
+<figure><img src="img/c8-23.jpg" alt="Sơ đồ lời giải: tổng thể chưa biết, mẫu lớn, chuẩn hóa" loading="lazy"><figcaption>Tổng thể chưa biết hình dạng → mẫu lớn → chuẩn hóa → tra bảng.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">7.5</span>Phân phối của tỉ lệ mẫu p</h3>
+<div class="two"><div>
+<ul>
+<li>\(\pi\): tỉ lệ <b>tổng thể</b> có đặc điểm quan tâm.</li>
+<li>\(p=\dfrac{x}{n}\) (\(0\le p\le1\)): tỉ lệ <b>mẫu</b>, là ước lượng của \(\pi\).</li>
+<li>Xấp xỉ chuẩn khi \(n\pi\ge5\) và \(n(1-\pi)\ge5\).</li>
+</ul>
+<div class="f">\[\mu_p=\pi\qquad\sigma_p=\sqrt{\frac{\pi(1-\pi)}{n}}\qquad z=\frac{p-\pi}{\sigma_p}\]</div>
+<div class="tip"><b>Ví dụ.</b> 40% sinh viên định chuyển trường, \(n=200\). \(\sigma_p=\sqrt{0.4(0.6)/200}=0.03464\). \(P(0.40\le p\le0.45)=P(0\le Z\le1.44)=0.4251\).</div>
+</div><div>
+<figure><img src="img/c8-25.jpg" alt="Phân phối mẫu của tỉ lệ, mean pi và sd" loading="lazy"><figcaption>Phân phối mẫu của p có tâm π.</figcaption></figure>
+<figure><img src="img/c8-28.jpg" alt="Chuẩn hóa P(0.40<=p<=0.45) thành P(0<=z<=1.44)" loading="lazy"><figcaption>Chuẩn hóa rồi tra bảng: 0.4251.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">7.6</span>Ước lượng điểm và khoảng tin cậy</h3>
+<div class="two"><div>
+<ul>
+<li><b>Ước lượng điểm (point estimate):</b> một con số. \(\bar x\) ước lượng \(\mu\); \(p\) ước lượng \(\pi\).</li>
+<li>Một con số không cho biết mức độ chính xác, nên dùng <b>khoảng ước lượng</b>, gọi là <b>khoảng tin cậy (confidence interval)</b>: dựa trên một mẫu, tính đến dao động giữa các mẫu, cho biết tham số chưa biết có thể nằm gần đâu, kèm <b>mức tin cậy %</b>.</li>
+</ul>
+<div class="f">\[\text{CI}=\text{Point estimate}\pm\text{Margin of error}\]\[\text{Margin of error}=(\text{Critical value})\times(\text{Standard error})\]</div>
+<h4>Mức tin cậy \(1-\alpha\)</h4>
+<ul>
+<li>Viết dưới dạng % (nhỏ hơn 100%). 95% thì \(1-\alpha=0.95\), \(\alpha=0.05\), mỗi đuôi \(\alpha/2=0.025\).</li>
+<li><b>Cách hiểu đúng:</b> nếu lấy rất nhiều mẫu và dựng khoảng theo cùng cách, khoảng 95% số khoảng sẽ chứa \(\mu\).</li>
+<li>Một khoảng <b>cụ thể</b> hoặc chứa, hoặc không chứa tham số: <b>không có xác suất</b> cho một khoảng cụ thể.</li>
+</ul>
+</div><div>
+<figure><img src="img/c8-33.jpg" alt="Giới hạn dưới, ước lượng điểm, giới hạn trên" loading="lazy"><figcaption>Khoảng tin cậy = giới hạn dưới ↔ ước lượng điểm ↔ giới hạn trên.</figcaption></figure>
+<figure><img src="img/c8-38.jpg" alt="Quy trình ước lượng: tổng thể, mẫu, trung bình 50, tự tin 95% mu trong 40 đến 60" loading="lazy"><figcaption>Quy trình ước lượng: từ mẫu suy ra khoảng cho μ.</figcaption></figure>
+<figure><img src="img/c8-45.jpg" alt="Nhiều khoảng tin cậy, đa số chứa mu" loading="lazy"><figcaption>(1 − α) phần các khoảng chứa μ; α phần không chứa.</figcaption></figure>
+</div></div>
+<figure><img src="img/c8-41.jpg" alt="Cây khoảng tin cậy: trung bình (sigma biết, chưa biết) và tỉ lệ" loading="lazy" style="max-width:560px"><figcaption>Ba loại khoảng tin cậy cần học.</figcaption></figure>
+
+<h3><span class="n">7.7</span>CI cho trung bình khi biết σ</h3>
+<div class="two"><div>
+<p>Giả định: biết \(\sigma\); tổng thể chuẩn, hoặc mẫu lớn nếu không chuẩn.</p>
+<div class="f">\[\bar x\pm z_{\alpha/2}\,\frac{\sigma}{\sqrt n}\]</div>
+<div class="tip"><b>Ví dụ.</b> 11 mạch điện, \(\bar x=2.20\) ohm, \(\sigma=0.35\). CI 95%: \(2.20\pm1.96(0.35/\sqrt{11})=2.20\pm0.207\), tức \(1.993\le\mu\le2.407\). Kết luận: "Ta tin 95% điện trở trung bình thật nằm giữa 1.993 và 2.407 ohm."</div>
+</div><div>
+<figure><img src="img/c8-43.jpg" alt="Giá trị tới hạn z=±1.96 cho CI 95%" loading="lazy"><figcaption>CI 95%: α/2 = 0.025 mỗi đuôi nên z = ±1.96.</figcaption></figure>
+<figure><img src="img/c8-44.jpg" alt="Bảng mức tin cậy và giá trị tới hạn" loading="lazy"><figcaption>Thuộc lòng: 90% → 1.645, 95% → 1.96, 99% → 2.58.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">7.8</span>CI cho trung bình khi chưa biết σ: phân phối t</h3>
+<div class="two"><div>
+<ul>
+<li>Thực tế gần như không bao giờ biết \(\sigma\) (biết \(\sigma\) thì đã biết \(\mu\), vì tính \(\sigma\) cần \(\mu\)).</li>
+<li>Thay \(\sigma\) bằng \(s\). Vì \(s\) cũng dao động nên thêm bất định, dùng phân phối <b>t</b> thay cho z.</li>
+<li>Giả định: tổng thể chuẩn, hoặc mẫu lớn.</li>
+</ul>
+<div class="f">\[\bar x\pm t_{\alpha/2,\ df}\,\frac{s}{\sqrt n}\qquad df=n-1\]</div>
+<h4>Phân phối Student's t</h4>
+<ul>
+<li>Là một <b>họ</b> phân phối, phụ thuộc <b>bậc tự do</b> \(df=n-1\) (số quan sát "tự do thay đổi" sau khi đã tính trung bình).</li>
+<li>Hình chuông, đối xứng nhưng <b>đuôi dày hơn</b> chuẩn, nên giá trị tới hạn t lớn hơn z.</li>
+<li>\(n\) tăng thì t tiến về Z (df = ∞ là Z).</li>
+<li>Thân bảng t chứa <b>giá trị t</b>, không phải xác suất.</li>
+</ul>
+<div class="tip"><b>Ví dụ.</b> \(n=25,\ \bar x=50,\ s=8\), CI 95%: \(df=24\), \(t_{0.025}=2.0639\). \(50\pm2.0639(8/\sqrt{25})\), tức \(46.698\le\mu\le53.302\).</div>
+</div><div>
+<figure><img src="img/c8-53.jpg" alt="Đường t với df 5, 13 và chuẩn" loading="lazy"><figcaption>t "béo" hơn ở đuôi; df càng lớn càng gần chuẩn.</figcaption></figure>
+<figure><img src="img/c8-54.jpg" alt="Tra bảng t: df=2, upper tail 0.05 cho 2.920" loading="lazy"><figcaption>Tra bảng t theo df và diện tích đuôi trên (α/2 cho hai phía).</figcaption></figure>
+<figure><img src="img/c8-55.jpg" alt="Bảng so sánh t với 10, 20, 30 df và Z" loading="lazy"><figcaption>t tiến về Z khi n tăng.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">7.9</span>CI cho tỉ lệ tổng thể</h3>
+<div class="two"><div>
+<div class="f">\[p\pm z_{\alpha/2}\sqrt{\frac{p(1-p)}{n}}\]<small>Dùng \(p\) của mẫu thay cho \(\pi\) trong sai số chuẩn. Điều kiện: \(np&gt;5\) và \(n(1-p)&gt;5\).</small></div>
+</div><div>
+<div class="tip"><b>Ví dụ.</b> 25 trên 100 người thuận tay trái, CI 95%: \(0.25\pm1.96\sqrt{0.25(0.75)/100}=0.25\pm1.96(0.0433)\), tức 0.1651 đến 0.3349. Ta tin 95% tỉ lệ người thuận tay trái thật nằm giữa 16.51% và 33.49%.</div>
+</div></div>
+
+<h3><span class="n">7.10</span>Xác định cỡ mẫu</h3>
+<div class="two"><div>
+<p>Biên sai \(e\) (margin of error, còn gọi sampling error) là lượng cộng trừ quanh ước lượng điểm. Giải \(e\) theo \(n\):</p>
+<div class="grid">
+<div class="card"><h4>Cho trung bình</h4>\[n=\frac{z_{\alpha/2}^2\,\sigma^2}{e^2}\]Cần biết: mức tin cậy, \(e\), \(\sigma\). Chưa biết \(\sigma\) thì dùng \(s\) của mẫu thử (pilot).</div>
+<div class="card"><h4>Cho tỉ lệ</h4>\[n=\frac{z_{\alpha/2}^2\,\pi(1-\pi)}{e^2}\]Cần biết: mức tin cậy, \(e\), \(\pi\). Chưa biết \(\pi\) thì dùng mẫu thử, hoặc \(\pi=0.5\) cho an toàn.</div>
+</div>
+<div class="warn"><b>Luôn làm tròn LÊN.</b> 219.19 thành 220; 450.74 thành 451.</div>
+<div class="tip"><b>Ví dụ.</b> \(\sigma=45\), muốn sai lệch ±5 với độ tin cậy 90%: \(n=\tfrac{1.645^2(45^2)}{5^2}=219.19\Rightarrow220\).<br>Tỉ lệ lỗi, mẫu thử \(p=0.12\), ±3%, 95%: \(n=\tfrac{1.96^2(0.12)(0.88)}{0.03^2}=450.74\Rightarrow451\).</div>
+</div><div>
+<figure><img src="img/c8-66.jpg" alt="Cỡ mẫu cho trung bình n = z^2 sigma^2 / e^2" loading="lazy"><figcaption>Cỡ mẫu cho trung bình.</figcaption></figure>
+<figure><img src="img/c8-71.jpg" alt="Cỡ mẫu cho tỉ lệ" loading="lazy"><figcaption>Cỡ mẫu cho tỉ lệ.</figcaption></figure>
+</div></div>
+<div class="tip"><b>Đạo đức khi báo cáo:</b> luôn kèm khoảng tin cậy để phản ánh sai số chọn mẫu, nêu mức tin cậy, cỡ mẫu và giải thích ý nghĩa khoảng.</div>
+
+<div class="ex">
+<h3><span class="n">✎</span>Bài tập tự luyện Topic 7</h3>
+<p class="sub">Không kèm đáp án. Trước khi tính, xác định: trung bình hay tỉ lệ? biết σ hay không? dùng z hay t?</p>
+<ol>
+<li>Môi giới bất động sản ước lượng giá trị trung bình nhà ở một khu. Biết σ = 5,500 USD và giá nhà phân phối chuẩn. Mẫu 16 căn có trung bình 89,673.12 USD. Lập CI 95% cho giá trị trung bình.</li>
+<li>Cơ quan du lịch muốn ước lượng số tiền trung bình một du khách chi tiêu. Mẫu 56 du khách có x̄ = 258 USD, s = 85 USD. Lập CI 95%.</li>
+<li>Nhà sản xuất pin muốn ước lượng tuổi thọ trung bình. Mẫu 12 viên có x̄ = 34.2 giờ, s = 5.9 giờ. Lập CI 95%.</li>
+<li>Công ty nghiên cứu thị trường: trong mẫu 100 người tiêu dùng, 34 người dùng sản phẩm nước ngoài. Lập CI 95% cho thị phần của hàng nước ngoài.</li>
+<li>Nhà sản xuất dụng cụ tập thể dục di động: 28 trên 120 doanh nhân hay đi công tác quan tâm đến sản phẩm. Lập CI 95% cho tỉ lệ quan tâm.</li>
+<li>Tổng thể μ = 368, σ = 15, n = 25. 95% trung bình mẫu nằm trong khoảng nào?</li>
+<li>Mẫu n = 36 từ tổng thể μ = 8, σ = 3 (không rõ hình dạng). Tính P(7.8 ≤ x̄ ≤ 8.2) và giải thích vì sao được dùng phân phối chuẩn.</li>
+<li>π = 0.4, n = 200. Tính P(0.40 ≤ p ≤ 0.45).</li>
+<li>Với σ = 45, cần cỡ mẫu bao nhiêu để ước lượng trung bình trong ±5 ở độ tin cậy 90%? Cần bao nhiêu mẫu để ước lượng tỉ lệ lỗi trong ±3% với độ tin cậy 95% nếu mẫu thử cho p = 0.12?</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ======================= TOPIC 8 ======================= -->
+<section class="topic t8" id="t8">
+<div class="band"><div class="wrap">
+<span class="tag">Topic 8</span>
+<h2>Kiểm định giả thuyết một mẫu</h2>
+<p>Giả sử H₀ đúng, xem dữ liệu mẫu có "quá xa" để bác bỏ không. Hai cách ra quyết định cho cùng kết luận: so thống kê kiểm định với giá trị tới hạn, hoặc so p-value với α.</p>
+</div></div>
+<div class="wrap">
+
+<h3><span class="n">8.1</span>Giả thuyết là gì</h3>
+<div class="two"><div>
+<p><b>Giả thuyết</b> là một nhận định (claim) về <b>tham số tổng thể</b>:</p>
+<ul>
+<li>Trung bình tổng thể: "tiền điện thoại trung bình mỗi tháng ở thành phố này là \(\mu=42\) USD".</li>
+<li>Tỉ lệ tổng thể: "tỉ lệ người lớn có điện thoại di động là \(\pi=0.68\)".</li>
+<li>Phương sai tổng thể \(\sigma^2\).</li>
+</ul>
+<p>Kiểm định là một vòng lặp: có ý tưởng → đặt giả thuyết → thu thập dữ liệu → tính thống kê kiểm định → ra quyết định → điều chỉnh ý tưởng.</p>
+</div><div>
+<figure><img src="img/c9-04.jpg" alt="Vòng tròn kiểm định giả thuyết là quá trình liên tục" loading="lazy"><figcaption>Kiểm định giả thuyết là một quá trình lặp lại.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.2</span>H₀ và H₁</h3>
+<div class="grid">
+<div class="card"><h4>Giả thuyết không H₀ (null)</h4>
+<ul><li>Nhận định cần kiểm tra; thường là <b>hiện trạng</b> (status quo) hoặc giá trị lịch sử.</li>
+<li>Bắt đầu bằng giả định H₀ đúng, giống "vô tội cho đến khi bị chứng minh có tội".</li>
+<li><b>Luôn chứa dấu</b> =, ≤ hoặc ≥.</li>
+<li>Luôn nói về <b>tham số</b>: viết \(H_0:\mu=3\), không bao giờ viết \(H_0:\bar X=3\).</li>
+<li>Có thể bị bác bỏ hoặc không.</li></ul></div>
+<div class="card"><h4>Giả thuyết đối H₁ (alternative)</h4>
+<ul><li>Ngược lại với H₀; thách thức hiện trạng.</li>
+<li>Là điều kiểm định <b>muốn chứng minh</b>.</li>
+<li><b>Không bao giờ chứa dấu</b> =, ≤, ≥ (chỉ ≠, &lt;, &gt;).</li>
+<li>Có thể được chứng minh hoặc không.</li></ul></div>
+</div>
+<div class="two"><div>
+<figure><img src="img/c9-13.jpg" alt="Ba dạng giả thuyết: đuôi trái, đuôi phải, hai phía" loading="lazy"><figcaption>Ba dạng: đuôi trái, đuôi phải, hai phía. Phần dấu bằng luôn nằm ở H₀.</figcaption></figure>
+</div><div>
+<div class="scroll"><table class="stack"><thead><tr><th>Đề nói</th><th>H₀</th><th>H₁</th></tr></thead><tbody>
+<tr><td>"bằng", "is equal to", "vẫn còn"</td><td>\(=\)</td><td>\(\ne\)</td></tr>
+<tr><td>"khác", "has changed"</td><td>\(=\)</td><td>\(\ne\)</td></tr>
+<tr><td>"at most", "không quá", "no more than"</td><td>\(\le\)</td><td>\(&gt;\)</td></tr>
+<tr><td>"more than", "exceeds", "has increased"</td><td>\(\le\)</td><td>\(&gt;\)</td></tr>
+<tr><td>"at least", "không dưới"</td><td>\(\ge\)</td><td>\(&lt;\)</td></tr>
+<tr><td>"less than", "has decreased"</td><td>\(\ge\)</td><td>\(&lt;\)</td></tr>
+</tbody></table></div>
+<div class="tip">Nếu nhận định của đề có dấu bằng (at most, at least) thì nó là H₀. Nếu nhận định là điều cần chứng minh (exceeds, less than, different) thì nó là H₁.</div>
+</div></div>
+
+<h3><span class="n">8.3</span>Quy trình kiểm định</h3>
+<div class="grid">
+<div class="card"><h4>Bước 1</h4>Đặt H₀ và H₁.</div>
+<div class="card"><h4>Bước 2</h4>Chọn mức ý nghĩa α và cỡ mẫu n.</div>
+<div class="card"><h4>Bước 3</h4>Thu dữ liệu, tính thống kê kiểm định (z hoặc t).</div>
+<div class="card"><h4>Bước 4</h4>Tìm giá trị tới hạn theo α (hoặc tính p-value).</div>
+<div class="card"><h4>Bước 5</h4>Quyết định bác bỏ H₀ hay không, rồi <b>kết luận bằng lời theo ngữ cảnh</b>.</div>
+</div>
+
+<h3><span class="n">8.4</span>Giá trị tới hạn và miền bác bỏ</h3>
+<div class="two"><div>
+<ul>
+<li>Nếu trung bình mẫu <b>gần</b> giá trị giả thuyết thì không bác bỏ H₀; nếu <b>xa</b> thì bác bỏ.</li>
+<li>"Bao xa là đủ xa?" Giá trị tới hạn là "vạch kẻ trên cát" phân chia miền bác bỏ và miền không bác bỏ.</li>
+<li>Kiểm định hai phía: α chia đôi, mỗi đuôi α/2.</li>
+</ul>
+</div><div>
+<figure><img src="img/c9-15.jpg" alt="Miền bác bỏ hai đuôi và miền không bác bỏ ở giữa" loading="lazy"><figcaption>Hai miền bác bỏ (α/2 mỗi bên) và miền không bác bỏ ở giữa.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.5</span>Sai lầm loại I và loại II</h3>
+<div class="two"><div>
+<ul>
+<li><b>Sai lầm loại I:</b> bác bỏ H₀ khi H₀ <b>đúng</b> (dương tính giả). Xác suất là <b>α</b> = mức ý nghĩa, do người nghiên cứu đặt trước. Coi là sai lầm nghiêm trọng.</li>
+<li><b>Sai lầm loại II:</b> không bác bỏ H₀ khi H₀ <b>sai</b> (âm tính giả). Xác suất là <b>β</b>.</li>
+<li>Độ tin cậy \(1-\alpha\): xác suất không bác bỏ H₀ khi H₀ đúng.</li>
+<li>Độ mạnh (power) \(1-\beta\): xác suất bác bỏ H₀ khi H₀ sai.</li>
+<li>Hai loại sai lầm <b>không xảy ra cùng lúc</b>: loại I chỉ khi H₀ đúng, loại II chỉ khi H₀ sai.</li>
+<li>Với cùng cỡ mẫu: <b>α tăng thì β giảm</b> và ngược lại.</li>
+<li>Trong môn này chỉ cần tập trung vào sai lầm loại I (α).</li>
+</ul>
+</div><div>
+<figure><img src="img/c9-17.jpg" alt="Bảng kết quả: quyết định so với thực tế H0 đúng sai" loading="lazy"><figcaption>Bốn khả năng của một quyết định.</figcaption></figure>
+<figure><img src="img/c9-18.jpg" alt="Minh họa sai lầm loại I và loại II bằng ví dụ mang thai" loading="lazy"><figcaption>Loại I: báo "có thai" cho người không thể có thai. Loại II: báo "không có thai" cho người đang mang thai.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.6</span>Kiểm định trung bình khi biết σ: Z test</h3>
+<div class="two"><div>
+<div class="f">\[Z_{STAT}=\frac{\bar X-\mu_0}{\sigma/\sqrt n}\]</div>
+<h4>Cách 1: giá trị tới hạn</h4>
+<p>So \(Z_{STAT}\) với \(Z_0\). Nếu \(Z_{STAT}\) rơi vào miền bác bỏ thì bác bỏ H₀ ("stat in the tail, null must fail").</p>
+<div class="tip"><b>Ví dụ hai phía (TV).</b> \(H_0:\mu=3\), \(H_1:\mu\ne3\), \(\sigma=0.8\), \(n=100\), \(\bar X=2.84\), \(\alpha=0.05\).<br>
+\(Z_{STAT}=\tfrac{2.84-3}{0.8/\sqrt{100}}=\tfrac{-0.16}{0.08}=-2.0\). Giá trị tới hạn \(\pm1.96\).<br>
+\(-2.0&lt;-1.96\): <b>bác bỏ H₀</b>. Có đủ bằng chứng cho thấy số TV trung bình khác 3.</div>
+</div><div>
+<figure><img src="img/c9-23.jpg" alt="Phương pháp giá trị tới hạn, kiểm định đuôi trái" loading="lazy"><figcaption>Z<sub>STAT</sub> rơi vào vùng tô thì bác bỏ H₀.</figcaption></figure>
+<figure><img src="img/c9-26.jpg" alt="Z stat -2.0 nằm trong miền bác bỏ" loading="lazy"><figcaption>Z<sub>STAT</sub> = −2.0 &lt; −1.96: nằm trong miền bác bỏ.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.7</span>Cách 2: p-value</h3>
+<div class="two"><div>
+<ul>
+<li><b>p-value</b> là mức ý nghĩa quan sát được: diện tích dưới đường cong <b>tính từ thống kê kiểm định ra phía đuôi</b>.</li>
+<li>Nghĩa là: nếu H₀ đúng, xác suất được kết quả cực đoan như mẫu (hoặc hơn) là bao nhiêu.</li>
+</ul>
+<div class="f">p-value &lt; α → bác bỏ H₀<br>p-value ≥ α → không bác bỏ H₀<small>"If the p-value is low, H₀ must go."</small></div>
+<ul>
+<li>Một phía: p-value = diện tích một đuôi.</li>
+<li><b>Hai phía: p-value = 2 × diện tích một đuôi.</b> Ví dụ TV: \(P(Z&lt;-2.0)=0.0228\), p-value \(=2(0.0228)=0.0456&lt;0.05\), bác bỏ H₀. Kết luận giống cách 1.</li>
+</ul>
+</div><div>
+<figure><img src="img/c9-30.jpg" alt="So sánh diện tích p-value với alpha" loading="lazy"><figcaption>So sánh diện tích: p-value (sọc) với α.</figcaption></figure>
+<figure><img src="img/c9-32.jpg" alt="p-value lớn hơn alpha thì không bác bỏ, nhỏ hơn thì bác bỏ" loading="lazy"><figcaption>p-value lớn hơn α: không bác bỏ. Nhỏ hơn α: bác bỏ.</figcaption></figure>
+<figure><img src="img/c9-35.jpg" alt="p-value hai phía: mỗi đuôi p-value/2 tại -2.0 và 2.0" loading="lazy"><figcaption>Hai phía: mỗi đuôi chứa p-value/2.</figcaption></figure>
+</div></div>
+<div class="tip"><b>Liên hệ với khoảng tin cậy (kiểm định hai phía).</b> CI 95% của ví dụ TV: \(2.84\pm1.96(0.8/\sqrt{100})\), tức \(2.683\le\mu\le2.997\). Khoảng <b>không chứa</b> 3 nên bác bỏ H₀ ở α = 0.05. Khoảng chứa \(\mu_0\) thì không bác bỏ.</div>
+
+<h3><span class="n">8.8</span>Kiểm định trung bình khi chưa biết σ: t test</h3>
+<div class="two"><div>
+<p>Dùng \(s\) thay \(\sigma\), dùng phân phối t với \(df=n-1\); phải giả định tổng thể chuẩn. Các bước, khái niệm và kết luận còn lại giống hệt trường hợp biết σ.</p>
+<div class="f">\[t_{STAT}=\frac{\bar X-\mu_0}{s/\sqrt n}\qquad df=n-1\]</div>
+<div class="tip"><b>Ví dụ (khách sạn New York).</b> \(H_0:\mu=168\), \(H_1:\mu\ne168\). \(n=25,\ \bar X=172.50,\ s=15.40,\ \alpha=0.05\).<br>
+\(t_{STAT}=\tfrac{172.50-168}{15.40/\sqrt{25}}=\tfrac{4.50}{3.08}=1.46\); \(t_0=\pm2.0639\) (df = 24).<br>
+\(1.46&lt;2.0639\): <b>không bác bỏ H₀</b>. Chưa đủ bằng chứng cho thấy giá phòng trung bình khác 168 USD.<br>
+CI 95% \(=166.14\) đến \(178.86\) chứa 168, cùng kết luận.</div>
+<div class="warn"><b>p-value với t.</b> Không tính chính xác được nếu không có máy tính; từ bảng t chỉ ra được một khoảng. Ví dụ: df = 24, \(t=1.46\) nằm giữa 1.318 và 1.711, nên p-value/2 nằm giữa 0.05 và 0.10, p-value nằm giữa 0.10 và 0.20, lớn hơn α.</div>
+</div><div>
+<figure><img src="img/c9-21.jpg" alt="Cây kiểm định trung bình: sigma biết dùng z, chưa biết dùng t" loading="lazy"><figcaption>Biết σ: z test. Chưa biết σ: t test.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.9</span>Kiểm định một phía</h3>
+<div class="two"><div>
+<ul>
+<li>H₁ hướng về <b>một phía</b> nên chỉ có <b>một giá trị tới hạn</b>, miền bác bỏ nằm ở một đuôi.</li>
+<li><b>Đuôi trái:</b> \(H_0:\mu\ge\mu_0,\ H_1:\mu&lt;\mu_0\). Bác bỏ nếu \(Z_{STAT}\) (hoặc \(t_{STAT}\)) \(&lt;-Z_0\).</li>
+<li><b>Đuôi phải:</b> \(H_0:\mu\le\mu_0,\ H_1:\mu&gt;\mu_0\). Bác bỏ nếu thống kê \(&gt;Z_0\).</li>
+<li><b>Không chia đôi α</b> khi kiểm định một phía.</li>
+</ul>
+<div class="tip"><b>Ví dụ (tiền điện thoại).</b> Quản lý cho rằng hóa đơn đã tăng trên 52 USD: \(H_0:\mu\le52\), \(H_1:\mu&gt;52\). \(n=25,\ \bar X=53.1,\ s=10,\ \alpha=0.10\).<br>
+\(t_{STAT}=\tfrac{53.1-52}{10/\sqrt{25}}=0.55\); \(t_0=1.3178\) (df = 24, một phía).<br>
+\(0.55&lt;1.3178\): <b>không bác bỏ H₀</b>. Chưa đủ bằng chứng cho thấy hóa đơn trung bình trên 52 USD.</div>
+</div><div>
+<figure><img src="img/c9-53.jpg" alt="Kiểm định đuôi trái" loading="lazy"><figcaption>Đuôi trái: miền bác bỏ bên trái.</figcaption></figure>
+<figure><img src="img/c9-54.jpg" alt="Kiểm định đuôi phải" loading="lazy"><figcaption>Đuôi phải: miền bác bỏ bên phải.</figcaption></figure>
+<figure><img src="img/c9-57.jpg" alt="t stat 0.55 nhỏ hơn 1.3178, không bác bỏ" loading="lazy"><figcaption>t<sub>STAT</sub> = 0.55 chưa vượt 1.3178.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.10</span>Kiểm định tỉ lệ</h3>
+<div class="two"><div>
+<p>Luôn dùng <b>z</b> (không có trường hợp t). Kiểm tra điều kiện \(n\pi\ge5\) và \(n(1-\pi)\ge5\) với \(\pi\) là giá trị trong H₀.</p>
+<div class="f">\[Z_{STAT}=\frac{p-\pi_0}{\sqrt{\dfrac{\pi_0(1-\pi_0)}{n}}}\qquad p=\frac{x}{n}\]<small>Mẫu số dùng \(\pi_0\) của H₀, khác với CI dùng \(p\).</small></div>
+<div class="tip"><b>Ví dụ.</b> Công ty marketing nói tỉ lệ phản hồi thư là 8%. Mẫu 500 thư có 25 phản hồi, \(\alpha=0.05\). \(n\pi=40\), \(n(1-\pi)=460\): đạt.<br>
+\(H_0:\pi=0.08\), \(H_1:\pi\ne0.08\). \(p=0.05\). \(Z_{STAT}=\tfrac{0.05-0.08}{\sqrt{0.08(0.92)/500}}=-2.47\).<br>
+Giá trị tới hạn: \(-2.47&lt;-1.96\), bác bỏ H₀. p-value: \(2(0.0068)=0.0136&lt;0.05\), bác bỏ H₀.<br>
+Kết luận: có đủ bằng chứng cho thấy tỉ lệ phản hồi thật khác 8%.</div>
+</div><div>
+<figure><img src="img/c9-66.jpg" alt="Z stat -2.47 nằm trong miền bác bỏ" loading="lazy"><figcaption>Z<sub>STAT</sub> = −2.47 nằm trong miền bác bỏ.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.11</span>Kiểm định phương sai: χ²</h3>
+<div class="two"><div>
+<div class="f">\[\chi^2_{STAT}=\frac{(n-1)s^2}{\sigma_0^2}\qquad df=n-1\]<small>\(\sigma_0^2\) là phương sai nêu trong H₀. Tổng thể phải chuẩn.</small></div>
+<ul>
+<li>Phân phối χ² <b>không đối xứng</b>, lệch phải, nên hai giá trị tới hạn của kiểm định hai phía không đối nhau: \(\chi^2_{(1-\alpha/2)}\) và \(\chi^2_{(\alpha/2)}\).</li>
+<li>Đuôi phải: bác bỏ nếu \(\chi^2_{STAT}&gt;\chi^2_{(\alpha)}\). Đuôi trái: bác bỏ nếu \(\chi^2_{STAT}&lt;\chi^2_{(1-\alpha)}\).</li>
+<li>Bảng χ² chỉ cho giá trị tới hạn, nên giống bảng t, chỉ suy ra được <b>khoảng</b> của p-value.</li>
+</ul>
+</div><div>
+<figure><img src="img/c9-97.jpg" alt="Bảng tóm tắt kiểm định phương sai" loading="lazy"><figcaption>Tóm tắt kiểm định phương sai: hai phía, đuôi phải, đuôi trái.</figcaption></figure>
+<figure><img src="img/c9-98.jpg" alt="Quy tắc quyết định cho kiểm định phương sai" loading="lazy"><figcaption>Quy tắc bác bỏ cho χ².</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.12</span>Bảng tóm tắt (phụ lục bài giảng)</h3>
+<div class="figs">
+<figure><img src="img/c9-75.jpg" alt="Bảng tóm tắt kiểm định trung bình" loading="lazy"><figcaption>Kiểm định trung bình: điều kiện, giả thuyết, thống kê, giá trị tới hạn, p-value theo từng phía.</figcaption></figure>
+<figure><img src="img/c9-76.jpg" alt="Quy tắc ra quyết định kiểm định trung bình" loading="lazy"><figcaption>Quy tắc quyết định cho z và t.</figcaption></figure>
+<figure><img src="img/c9-90.jpg" alt="Bảng tóm tắt kiểm định tỉ lệ" loading="lazy"><figcaption>Kiểm định tỉ lệ.</figcaption></figure>
+<figure><img src="img/c9-91.jpg" alt="Quy tắc quyết định kiểm định tỉ lệ" loading="lazy"><figcaption>Quy tắc quyết định cho tỉ lệ.</figcaption></figure>
+</div>
+<div class="tip"><b>Cạm bẫy và đạo đức:</b> dùng dữ liệu thu ngẫu nhiên để giảm thiên lệch; không dùng người làm đối tượng nếu không có sự đồng ý; chọn α và loại kiểm định (một hay hai phía) <b>trước</b> khi thu dữ liệu; báo cáo đủ kết quả, cả ý nghĩa thống kê lẫn ý nghĩa thực tế.</div>
+
+<div class="ex">
+<h3><span class="n">✎</span>Bài tập tự luyện Topic 8</h3>
+<p class="sub">Không kèm đáp án. Mỗi bài viết đủ: H₀/H₁, kiểm tra điều kiện, thống kê kiểm định, giá trị tới hạn hoặc p-value, quyết định và kết luận bằng lời.</p>
+<div class="grp">Đặt giả thuyết</div>
+<ol>
+<li>Một nhà cung cấp nói công ty họ giao mọi đơn hàng trung bình <b>tối đa</b> 6 ngày làm việc. Bạn nghi ngờ con số thật lớn hơn. Đặt H₀ và H₁.</li>
+<li>Nhà sản xuất bóng golf nói phương sai khối lượng bóng được kiểm soát <b>trong mức</b> 0.0028 oz². Đặt H₀ và H₁ để kiểm tra nhận định này.</li>
+<li><b>Ít nhất</b> 20% khách vào một trang web bán đồ điện tử sẽ đặt mua. Đặt H₀ và H₁ để kiểm tra nhận định này.</li>
+</ol>
+<div class="grp">Trung bình (z và t)</div>
+<ol start="4">
+<li>Mức tiêu thụ xà phòng trung bình được cho là 2.5 bánh/người/tháng, σ = 0.8. Mẫu n = 20 cho x̄ = 2.3, tổng thể chuẩn. Kiểm định μ còn bằng 2.5 hay không với α = 0.05. Thống kê kiểm định nào phù hợp? Đổi mức ý nghĩa có làm đổi kết luận không?</li>
+<li>Quy trình cũ làm pin lithium-ion có tuổi thọ trung bình 102.5 giờ. Duracell thử quy trình mới trên 25 pin: x̄ = 107 giờ, s = 10 giờ. Kết quả có ý nghĩa ở α = 0.05 không? Ở α = 0.01 thì sao? Giải thích.</li>
+<li>Bóng đèn xenon cho đèn hạ cánh có tuổi thọ phân phối chuẩn, μ = 3,000 giờ, σ = 500. Hệ thống mới thử trên 10 bóng cho trung bình 3,515 giờ. Ở α = 0.01, có kết luận tuổi thọ trung bình mới vượt mức hiện tại không? p-value bằng bao nhiêu?</li>
+<li>Noodles & Company: trung bình lịch sử 1.60 món/đơn. Một chiều thứ Bảy, 40 đơn có trung bình 1.80, độ lệch chuẩn 1.11. Ở mức 5%, mẫu có cho thấy số món trung bình lớn hơn kỳ vọng không?</li>
+<li>Procyon sản xuất bóng tennis: khối lượng chuẩn N(2.035; 0.002) ounce. Mẫu 25 bóng có trung bình 2.036 ounce. Ở α = 0.025 (đuôi phải), bóng có nặng hơn quy định không?</li>
+<li>16 giao dịch ATM có thời gian trung bình 67 giây, độ lệch chuẩn 12 giây. Kiểm định thời gian trung bình có vượt 60 giây không, α = 0.01.</li>
+</ol>
+<div class="grp">Tỉ lệ</div>
+<ol start="10">
+<li>Goodyear trước đây giữ 42% thị phần lốp xe. Mẫu 550 xe trên đường có 219 xe dùng lốp Goodyear. Kiểm định ở α = 0.01 xem họ còn giữ 42% không.</li>
+<li>Tiêu chuẩn: không quá 5% túi kẹo Halloween bị thiếu cân. Mẫu 200 túi có 16 túi thiếu cân. (a) Ở α = 0.025, tiêu chuẩn có bị vi phạm không? Dùng kiểm định đuôi phải. (b) Tìm p-value.</li>
+<li>Năm ngoái 10% thanh thiếu niên mua iPhone mới. Năm nay mẫu 260 em có 39 em mua. Kiểm định xem tỉ lệ có tăng không, α = 0.05.</li>
+</ol>
+<div class="grp">Phương sai</div>
+<ol start="13">
+<li>Nhà máy thép Armco nói phương sai chiều rộng tấm thép kỳ vọng là 156 (đơn vị bình phương). Nếu phương sai vượt mức này sẽ phải điều chỉnh. Mẫu 25 tấm có phương sai 175. Với α = 0.05, có cần điều chỉnh không?</li>
+<li>Giả thuyết của nhà nghiên cứu là H₀: σ² = 420. Mẫu n = 18 cho s² = 512. Hãy tự chọn H₁ và α phù hợp rồi thực hiện kiểm định.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ======================= KEY ======================= -->
+<section class="keyband" id="key">
+<div class="wrap">
+<h2>Chọn công thức nào?</h2>
+<p>Đọc đề, trả lời ba câu: tham số nào (μ, π, σ²)? biết σ không? hỏi ước lượng hay kiểm định?</p>
+<div class="dec">
+<div class="t5"><b>Đếm số lần thành công trong n lần thử, biết π</b>Binomial: \(\binom{n}{x}\pi^x(1-\pi)^{n-x}\). n lớn thì xấp xỉ chuẩn, nhớ ±0.5.</div>
+<div class="t5"><b>Đếm số sự kiện trong một khoảng, biết trung bình λ</b>Poisson: \(\lambda^x e^{-\lambda}/x!\).</div>
+<div class="t6"><b>Một giá trị X của tổng thể chuẩn</b>\(Z=(X-\mu)/\sigma\). Tìm X: \(X=\mu+Z\sigma\).</div>
+<div class="t7"><b>Trung bình mẫu x̄</b>\(Z=(\bar x-\mu)/(\sigma/\sqrt n)\). Nhớ chia \(\sqrt n\).</div>
+<div class="t7"><b>Tỉ lệ mẫu p</b>\(Z=(p-\pi)/\sqrt{\pi(1-\pi)/n}\).</div>
+<div class="t8"><b>Phương sai</b>\(\chi^2=(n-1)s^2/\sigma_0^2\), df = n − 1.</div>
+</div>
+<div class="scroll" style="margin-top:22px"><table class="stack"><thead><tr><th>Tham số</th><th>Điều kiện</th><th>Khoảng tin cậy</th><th>Thống kê kiểm định</th></tr></thead><tbody>
+<tr><td>μ</td><td>Biết σ</td><td>\(\bar x\pm z_{\alpha/2}\,\sigma/\sqrt n\)</td><td>\(Z=\dfrac{\bar x-\mu_0}{\sigma/\sqrt n}\)</td></tr>
+<tr><td>μ</td><td>Chưa biết σ</td><td>\(\bar x\pm t_{\alpha/2,\,n-1}\,s/\sqrt n\)</td><td>\(t=\dfrac{\bar x-\mu_0}{s/\sqrt n}\)</td></tr>
+<tr><td>π</td><td>\(n\pi\ge5,\ n(1-\pi)\ge5\)</td><td>\(p\pm z_{\alpha/2}\sqrt{p(1-p)/n}\)</td><td>\(Z=\dfrac{p-\pi_0}{\sqrt{\pi_0(1-\pi_0)/n}}\)</td></tr>
+<tr><td>σ²</td><td>Tổng thể chuẩn</td><td>Không học</td><td>\(\chi^2=\dfrac{(n-1)s^2}{\sigma_0^2}\)</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Mức tin cậy / α hai phía</th><th>90% / 0.10</th><th>95% / 0.05</th><th>98% / 0.02</th><th>99% / 0.01</th></tr></thead><tbody>
+<tr><td>\(z_{\alpha/2}\)</td><td>1.645</td><td>1.96</td><td>2.33</td><td>2.58</td></tr>
+<tr><td>\(z_\alpha\) (một phía, cùng α)</td><td>1.28</td><td>1.645</td><td>2.05</td><td>2.33</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<footer><div class="wrap">Hình và biểu đồ chụp từ bài giảng Topic 5 và các chương 6–9. Bấm vào hình để phóng to.</div></footer>
+
+<dialog id="zoom"><button type="button" id="zx" aria-label="Đóng">×</button><img id="zi" alt=""></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+  const run=()=>{ if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false}); };
+  if(document.readyState==='complete') run(); else addEventListener('load',run);
+  const d=document.getElementById('zoom'), zi=document.getElementById('zi');
+  document.querySelectorAll('figure img').forEach(im=>im.addEventListener('click',()=>{zi.src=im.src;zi.alt=im.alt;d.showModal();}));
+  document.getElementById('zx').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close();});
+}
+</script>
+</body>
+</html>
