@@ -110,7 +110,7 @@ dialog button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-r
 </header>
 
 <nav><div class="scroll">
-<a href="#t5" class="t5">Topic 5 · Rời rạc</a><a href="#t6" class="t6">Topic 6 · Chuẩn</a><a href="#t7" class="t7">Topic 7 · Mẫu & CI</a><a href="#t8" class="t8">Topic 8 · Kiểm định</a><a href="#key" class="k">Chọn công thức nào?</a>
+<a href="#t5" class="t5">Topic 5 · Rời rạc</a><a href="#t6" class="t6">Topic 6 · Chuẩn</a><a href="#t7" class="t7">Topic 7 · Mẫu & CI</a><a href="#t8" class="t8">Topic 8 · Kiểm định</a><a href="#key" class="k">Chọn công thức nào?</a><a href="en.html" class="k">English version</a>
 </div></nav>
 
 <!-- ======================= TOPIC 5 ======================= -->
@@ -121,6 +121,30 @@ dialog button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-r
 <p>Gán số cho kết quả ngẫu nhiên, mô tả xác suất của từng giá trị, rồi tóm tắt bằng kỳ vọng và phương sai. Ba phân phối rời rạc cần nắm: Uniform, Binomial, Poisson.</p>
 </div></div>
 <div class="wrap">
+
+<h3><span class="n">5.0</span>Không gian mẫu (sample space)</h3>
+<p><b>Phép thử ngẫu nhiên</b> (random experiment) là việc làm cho ra kết quả không biết trước. <b>Không gian mẫu</b> \(\Omega\) (hoặc \(S\)) là <b>tập hợp tất cả kết quả có thể</b> của phép thử. Mỗi phần tử là một <b>kết quả</b> (outcome); một tập con của \(\Omega\) là một <b>biến cố</b> (event). Biến ngẫu nhiên ở mục 5.1 được định nghĩa <b>trên</b> không gian mẫu này.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Phép thử</th><th>Không gian mẫu Ω</th><th>Số kết quả</th><th>Một biến ngẫu nhiên trên Ω</th></tr></thead><tbody>
+<tr><td>Tung 1 đồng xu</td><td>{H, T}</td><td>2</td><td>X = 1 nếu H, 0 nếu T</td></tr>
+<tr><td>Tung 1 xúc xắc</td><td>{1, 2, 3, 4, 5, 6}</td><td>6</td><td>X = số chấm</td></tr>
+<tr><td>Tung đồng xu 2 lần</td><td>{HH, HT, TH, TT}</td><td>4</td><td>X = số mặt H: 2, 1, 1, 0</td></tr>
+<tr><td>Tung đồng xu 3 lần</td><td>{HHH, HHT, HTH, THH, HTT, THT, TTH, TTT}</td><td>2³ = 8</td><td>X = số mặt H ∈ {0, 1, 2, 3}</td></tr>
+<tr><td>Tung 2 xúc xắc</td><td>{(1,1), (1,2), …, (6,6)}</td><td>6 × 6 = 36</td><td>X = tổng ∈ {2, …, 12}</td></tr>
+<tr><td>Lắc bầu cua (1 hột)</td><td>{Bầu, Cua, Tôm, Cá, Gà, Nai}</td><td>6</td><td>Gán Gà = 1, Cá = 2, …</td></tr>
+<tr><td>Rút 1 lá từ bộ bài 52 lá</td><td>{A♠, 2♠, …, K♥}</td><td>52</td><td>X = 1 nếu là lá cơ, 0 nếu không</td></tr>
+<tr><td>Một khách vào xem sản phẩm</td><td>{mua, không mua}</td><td>2</td><td>Bernoulli: X = 1 nếu mua</td></tr>
+<tr><td>Kiểm tra 3 con chip (đạt P / lỗi D)</td><td>{PPP, PPD, PDP, DPP, PDD, DPD, DDP, DDD}</td><td>8</td><td>X = số chip lỗi</td></tr>
+<tr><td>Bắn cung đến khi trúng (T trúng, T̄ trượt)</td><td>{T, T̄T, T̄T̄T, …}</td><td>vô hạn đếm được</td><td>X = số lần bắn ∈ {1, 2, 3, …}</td></tr>
+<tr><td>Số khách đến ATM trong 1 phút</td><td>{0, 1, 2, …}</td><td>vô hạn đếm được</td><td>Poisson</td></tr>
+<tr><td>Rót nước vào chai 2 lít</td><td>[0, 2] lít</td><td>vô hạn không đếm được</td><td>X = thể tích (liên tục)</td></tr>
+<tr><td>Thời gian chờ thanh toán</td><td>[0, +∞)</td><td>vô hạn không đếm được</td><td>X = thời gian (liên tục)</td></tr>
+</tbody></table></div>
+<div class="two"><div>
+<div class="tip"><b>Từ không gian mẫu tới xác suất.</b> Nếu các kết quả <b>đồng khả năng</b>, \(P(A)=\dfrac{\text{số kết quả thuộc }A}{\text{số kết quả của }\Omega}\). Ví dụ tung đồng xu 3 lần, biến cố "đúng 2 mặt H" = {HHT, HTH, THH} nên \(P(X=2)=3/8\). Tung 2 xúc xắc, "tổng bằng 7" có 6 cặp nên \(P(X=7)=6/36\).</div>
+<div class="warn"><b>Bẫy hay gặp.</b> (2,1) và (1,2) là <b>hai kết quả khác nhau</b> khi tung 2 xúc xắc, vì vậy Ω có 36 phần tử chứ không phải 21. Tương tự HT và TH là hai kết quả khác nhau. Với nhiều bước, nhân số kết quả của từng bước: \(n\) lần tung đồng xu cho \(2^n\) kết quả.</div>
+</div><div>
+<figure><img src="img/t5-19.jpg" alt="Bảng 36 kết quả tung hai xúc xắc nhóm theo tổng và xác suất" loading="lazy"><figcaption>36 kết quả của Ω khi tung 2 xúc xắc, gom theo giá trị của X = tổng.</figcaption></figure>
+</div></div>
 
 <h3><span class="n">5.1</span>Biến ngẫu nhiên (random variable)</h3>
 <div class="two"><div>
@@ -316,9 +340,10 @@ dialog button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-r
 <div class="ex">
 <h3><span class="n">✎</span>Bài tập tự luyện Topic 5</h3>
 <p class="sub">Không kèm đáp án. Làm xong có thể đối chiếu bằng Excel (<code>BINOM.DIST</code>, <code>POISSON.DIST</code>).</p>
-<div class="grp">Biến ngẫu nhiên và phân phối</div>
+<div class="grp">Không gian mẫu, biến ngẫu nhiên và phân phối</div>
 <ol>
 <li>Tung đồng xu 3 lần. (i) Viết không gian mẫu. (ii) Gọi X là số mặt ngửa. (iii) Lập hàm xác suất P(X = x) bằng cách ánh xạ từ không gian mẫu sang số thực.</li>
+<li>Viết không gian mẫu cho: (a) tung một đồng xu rồi tung một xúc xắc; (b) rút lần lượt 2 bi không hoàn lại từ túi có 1 đỏ, 1 xanh dương, 1 xanh lá; (c) số email bạn nhận trong một giờ. Mỗi trường hợp hữu hạn hay vô hạn?</li>
 <li>Bảng nào dưới đây <b>không thể</b> là phân phối xác suất? Với bảng hợp lệ, viết CDF.<br>X: P(0)=0.8, P(1)=0.2 &nbsp;|&nbsp; Y: P(1)=0.05, P(2)=0.15, P(3)=0.25, P(4)=0.40, P(5)=0.10 &nbsp;|&nbsp; Z: P(50)=0.30, P(60)=0.60, P(70)=0.20</li>
 <li>Số bệnh nhân chấn thương đầu ở phòng cấp cứu ca đêm: x = 0, 1, 2, 3, 4, 5 với P(x) = 0.05, 0.30, 0.25, 0.20, 0.15, 0.05. Tìm (i) P(X = 1); (ii) P(X ≥ 3); (iii) P(X ≤ 3); (iv) P(X &lt; 4); (v) biểu thức nào trong (i)–(iv) là một giá trị của CDF?</li>
 <li>Với cùng bảng trên: tính trung bình và độ lệch chuẩn, rồi mô tả hình dạng phân phối.</li>
@@ -330,7 +355,7 @@ dialog button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-r
 <li>Tuổi nhân viên một công ty phân phối đều từ 20 đến 60. Tìm trung bình và độ lệch chuẩn.</li>
 </ol>
 <div class="grp">Binomial</div>
-<ol start="11">
+<ol start="12">
 <li>Tính xác suất binomial: (i) X = 6, n = 0, π = 0.90 (đề gốc ghi như vậy, thử nghĩ xem có hợp lệ không); (ii) X = 0, n = 6, π = 0.20; (iii) X = 9, n = 9, π = 0.80.</li>
 <li>Tìm trung bình và độ lệch chuẩn: (i) n = 8, π = 0.10; (ii) n = 10, π = 0.40; (iii) n = 12, π = 0.50.</li>
 <li>Tính: (i) P(X ≤ 3), n = 8, π = 0.20; (ii) P(X &gt; 7), n = 10, π = 0.50; (iii) P(X &lt; 3), n = 6, π = 0.70.</li>
@@ -339,7 +364,7 @@ dialog button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-r
 <li>Đại học Oxnard còn 65 chỗ MBA. Trước đây 75% người được nhận thực sự nhập học. Trường nhận 80 người. Xác suất hơn 65 người nhập học là bao nhiêu? (Gợi ý: X = 0, 1, …, 80.)</li>
 </ol>
 <div class="grp">Poisson</div>
-<ol start="17">
+<ol start="18">
 <li>Nêu trung bình, độ lệch chuẩn rồi tính: (a) P(X = 6), λ = 4; (b) P(X = 10), λ = 12; (c) P(X = 4), λ = 7.</li>
 <li>Tính: (a) P(X ≤ 3), λ = 4.3; (b) P(X &gt; 7), λ = 5.2; (c) P(X &lt; 4), λ = 2.7.</li>
 <li>Highland Coffee sáng thứ Năm (9–10 giờ) có trung bình 1.7 khách/phút. Xác suất nhiều nhất 2 khách đến trong một phút?</li>

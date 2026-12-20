@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory review: Topics 5–8</title>
+<meta name="claude:search" content="English theory review for business statistics Topics 5 to 8: sample spaces and random variables, discrete distributions (Uniform, Binomial, Poisson), the normal distribution, sampling distributions and confidence intervals, and one-sample hypothesis tests. Each topic has explanations, formulas, lecture figures and charts, common traps and practice problems without answers. A colourful study guide or cheat sheet with one colour per topic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf2,#141226);--ink:light-dark(#1d1a2f,#f4f1ff);--soft:light-dark(#4d4866,#c9c3e6);
+--navy:#1b1347;--sun:#ffc53d;
+--c5:#ff5a36;--c6:#00a3a3;--c7:#6d4aff;--c8:#e0287d;
+--t5:light-dark(#fff0ea,#2a1712);--t6:light-dark(#e3f7f6,#0e2626);--t7:light-dark(#efeaff,#1c1838);--t8:light-dark(#fde9f2,#2a1220);
+--card:light-dark(#ffffff,#211d3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+h1{font-size:clamp(34px,5.6vw,54px);line-height:1.05;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0;font-weight:800}
+h3{font-size:22px;line-height:1.25;margin:44px 0 10px;font-weight:800;display:flex;gap:10px;align-items:baseline}
+h3 .n{flex:none;color:#fff;background:var(--a);border-radius:8px;padding:0 9px;font-size:16px;line-height:28px}
+h4{font-size:17px;margin:20px 0 6px;color:var(--a)}
+p,li{max-width:75ch}
+ul{padding-left:22px}li{margin:3px 0}
+b,strong{font-weight:800}
+.hero{background:var(--navy);color:#fff;padding:48px 0 40px}
+.hero p{color:#d9d3ff;font-size:18px;max-width:60ch}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:820px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.road a{display:block;color:#fff;text-decoration:none;border-radius:16px;padding:16px 16px 14px;background:var(--a);transition:transform .15s}
+.road a:hover,.road a:focus-visible{transform:translateY(-3px);outline:3px solid var(--sun)}
+.road svg{width:100%;height:84px;display:block;margin-bottom:8px}
+.road b{display:block;font-size:20px;line-height:1.2}
+.road span{font-size:14px;opacity:.92}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:14px;color:#d9d3ff}
+.flow i{font-style:normal;background:rgba(255,255,255,.12);border-radius:20px;padding:4px 12px}
+nav{position:sticky;top:0;z-index:30;background:var(--navy);border-top:1px solid #352a7a}
+nav .scroll{display:flex;gap:6px;padding:8px max(4vw,16px);overflow-x:auto;white-space:nowrap}
+nav a{flex:none;color:#fff;text-decoration:none;border-radius:20px;padding:8px 14px;font-weight:600;font-size:14.5px;background:var(--a)}
+nav a.k{background:var(--sun);color:var(--navy)}
+section.topic{background:var(--tint);padding-bottom:56px}
+.band{background:var(--a);color:#fff;padding:34px 0 30px}
+.band .tag{display:inline-block;background:rgba(255,255,255,.22);border-radius:20px;padding:3px 12px;font-weight:600;font-size:14px;margin-bottom:10px}
+.band p{margin:10px 0 0;font-size:17px;color:#fff;opacity:.95}
+.t5{--a:var(--c5);--tint:var(--t5)}.t6{--a:var(--c6);--tint:var(--t6)}.t7{--a:var(--c7);--tint:var(--t7)}.t8{--a:var(--c8);--tint:var(--t8)}
+.f{background:var(--card);border:2px solid var(--a);border-radius:14px;padding:10px 16px;margin:14px 0;overflow-x:auto;box-shadow:4px 4px 0 var(--a)}
+.f .katex-display{margin:.5em 0}
+.f small{display:block;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin:16px 0}
+.card{background:var(--card);border-radius:14px;padding:14px 18px;border-top:6px solid var(--a)}
+.card h4{margin-top:4px}
+.warn{background:#fff3c4;color:#3d2f00;border-radius:14px;padding:12px 16px;margin:16px 0;border-left:8px solid var(--sun)}
+.warn b:first-child{color:#a35a00}
+.tip{background:var(--card);border-radius:14px;padding:12px 16px;margin:16px 0;border-left:8px solid var(--a)}
+figure{margin:18px 0;background:#fff;border-radius:14px;padding:10px;border:3px solid var(--a)}
+figure img{width:100%;height:auto;display:block;border-radius:6px;cursor:zoom-in}
+figcaption{color:#3a3550;font-size:14.5px;padding:8px 4px 2px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
+.figs figure{margin:8px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;margin:14px 0;font-size:15px}
+th{background:var(--a);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+td{padding:7px 10px;border-top:1px solid light-dark(#eee6ff,#3a3460);vertical-align:top}
+.scroll{overflow-x:auto}
+.ex{background:var(--navy);color:#fff;border-radius:18px;padding:22px clamp(16px,3vw,30px);margin-top:44px}
+.ex h3{margin-top:0;color:#fff}
+.ex h3 .n{background:var(--sun);color:var(--navy)}
+.ex ol{padding-left:24px;margin:0}
+.ex li{margin:12px 0;max-width:none}
+.ex li::marker{color:var(--sun);font-weight:800}
+.ex .sub{color:#d9d3ff;font-size:15px}
+.ex .grp{color:var(--sun);font-weight:800;margin:22px 0 4px;font-size:15px}
+.pill{display:inline-block;border-radius:20px;padding:1px 10px;font-size:13.5px;font-weight:600;background:var(--a);color:#fff;margin-right:4px}
+.keyband{background:var(--sun);color:var(--navy);padding:44px 0 56px}
+.keyband table th{background:var(--navy)}
+.keyband table{color:var(--ink)}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
+.dec div{background:#fff;color:#1d1a2f;border-radius:14px;padding:14px 16px;border-left:8px solid var(--a)}
+.dec b{display:block}
+footer{background:var(--navy);color:#d9d3ff;padding:22px 0;font-size:14px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog img{max-width:96vw;max-height:90vh;display:block;background:#fff;border-radius:10px}
+dialog::backdrop{background:rgba(15,10,40,.82)}
+dialog button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-radius:22px;border:0;background:var(--sun);font-size:22px;font-weight:800;cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--a)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<h1>Theory review: Topics 5–8</h1>
+<p>From discrete random variables, through the normal distribution and sampling distributions, to confidence intervals and hypothesis testing. Each topic has definitions, formulas, figures from the lectures, common traps and practice problems at the end.</p>
+<div class="road">
+<a href="#t5" class="t5"><svg viewBox="0 0 200 84" aria-hidden="true"><g fill="#fff"><rect x="14" y="58" width="16" height="22"/><rect x="38" y="34" width="16" height="46"/><rect x="62" y="12" width="16" height="68"/><rect x="86" y="22" width="16" height="58"/><rect x="110" y="44" width="16" height="36"/><rect x="134" y="62" width="16" height="18"/><rect x="158" y="72" width="16" height="8"/></g></svg><b>Topic 5</b><span>Discrete random variables, Uniform, Binomial, Poisson</span></a>
+<a href="#t6" class="t6"><svg viewBox="0 0 200 84" aria-hidden="true"><path d="M4 80 C60 80 70 6 100 6 C130 6 140 80 196 80" fill="none" stroke="#fff" stroke-width="5"/><path d="M120 22 C134 40 140 80 196 80 L120 80Z" fill="#fff" opacity=".55"/></svg><b>Topic 6</b><span>Continuous distributions, the normal, Z</span></a>
+<a href="#t7" class="t7"><svg viewBox="0 0 200 84" aria-hidden="true"><path d="M4 80 C70 80 80 40 100 40 C120 40 130 80 196 80" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M40 80 C84 80 88 6 100 6 C112 6 116 80 160 80" fill="none" stroke="#fff" stroke-width="5"/><path d="M60 66 H140" stroke="#ffc53d" stroke-width="6" stroke-linecap="round"/></svg><b>Topic 7</b><span>Sampling distributions, CLT, confidence intervals</span></a>
+<a href="#t8" class="t8"><svg viewBox="0 0 200 84" aria-hidden="true"><path d="M4 80 C60 80 70 8 100 8 C130 8 140 80 196 80" fill="none" stroke="#fff" stroke-width="5"/><path d="M4 80 C26 80 34 74 44 64 L44 80Z M196 80 C174 80 166 74 156 64 L156 80Z" fill="#ffc53d"/></svg><b>Topic 8</b><span>One-sample hypothesis tests</span></a>
+</div>
+<div class="flow"><i>Counted → discrete</i><i>Measured → continuous</i><i>Sampling → x̄ and p have their own distributions</i><i>Estimation (CI) and testing use that same distribution</i></div>
+</div>
+</header>
+
+<nav><div class="scroll">
+<a href="#t5" class="t5">Topic 5 · Discrete</a><a href="#t6" class="t6">Topic 6 · Normal</a><a href="#t7" class="t7">Topic 7 · Sampling & CI</a><a href="#t8" class="t8">Topic 8 · Testing</a><a href="#key" class="k">Which formula?</a><a href="index.html" class="k">Bản tiếng Việt</a>
+</div></nav>
+
+<!-- ======================= TOPIC 5 ======================= -->
+<section class="topic t5" id="t5">
+<div class="band"><div class="wrap">
+<span class="tag">Topic 5</span>
+<h2>Random variables and discrete probability distributions</h2>
+<p>Assign numbers to random outcomes, give each value a probability, then summarise with the expected value and the variance. Three discrete distributions to know: Uniform, Binomial, Poisson.</p>
+</div></div>
+<div class="wrap">
+
+<h3><span class="n">5.0</span>Sample space</h3>
+<p>A <b>random experiment</b> is any process whose result is not known in advance. The <b>sample space</b> \(\Omega\) (or \(S\)) is the <b>set of all possible outcomes</b> of the experiment. Each element is an <b>outcome</b>; a subset of \(\Omega\) is an <b>event</b>. The random variables in 5.1 are defined <b>on</b> this sample space.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Experiment</th><th>Sample space Ω</th><th>Number of outcomes</th><th>A random variable on Ω</th></tr></thead><tbody>
+<tr><td>Toss one coin</td><td>{H, T}</td><td>2</td><td>X = 1 if H, 0 if T</td></tr>
+<tr><td>Roll one die</td><td>{1, 2, 3, 4, 5, 6}</td><td>6</td><td>X = number of dots</td></tr>
+<tr><td>Toss a coin twice</td><td>{HH, HT, TH, TT}</td><td>4</td><td>X = number of heads: 2, 1, 1, 0</td></tr>
+<tr><td>Toss a coin three times</td><td>{HHH, HHT, HTH, THH, HTT, THT, TTH, TTT}</td><td>2³ = 8</td><td>X = number of heads ∈ {0, 1, 2, 3}</td></tr>
+<tr><td>Roll two dice</td><td>{(1,1), (1,2), …, (6,6)}</td><td>6 × 6 = 36</td><td>X = sum ∈ {2, …, 12}</td></tr>
+<tr><td>Bầu cua (one die)</td><td>{Gourd, Crab, Shrimp, Fish, Rooster, Deer}</td><td>6</td><td>Rooster = 1, Fish = 2, …</td></tr>
+<tr><td>Draw one card from a 52-card deck</td><td>{A♠, 2♠, …, K♥}</td><td>52</td><td>X = 1 if a heart, 0 otherwise</td></tr>
+<tr><td>A visitor views a product</td><td>{buy, not buy}</td><td>2</td><td>Bernoulli: X = 1 if buys</td></tr>
+<tr><td>Inspect 3 chips (P pass / D defective)</td><td>{PPP, PPD, PDP, DPP, PDD, DPD, DDP, DDD}</td><td>8</td><td>X = number of defects</td></tr>
+<tr><td>Shoot arrows until a hit (T hit, T̄ miss)</td><td>{T, T̄T, T̄T̄T, …}</td><td>countably infinite</td><td>X = shots needed ∈ {1, 2, 3, …}</td></tr>
+<tr><td>Customers arriving at an ATM in 1 minute</td><td>{0, 1, 2, …}</td><td>countably infinite</td><td>Poisson</td></tr>
+<tr><td>Pour water into a 2-litre bottle</td><td>[0, 2] litres</td><td>uncountably infinite</td><td>X = volume (continuous)</td></tr>
+<tr><td>Waiting time at the checkout</td><td>[0, +∞)</td><td>uncountably infinite</td><td>X = time (continuous)</td></tr>
+</tbody></table></div>
+<div class="two"><div>
+<div class="tip"><b>From sample space to probability.</b> If the outcomes are <b>equally likely</b>, \(P(A)=\dfrac{\text{outcomes in }A}{\text{outcomes in }\Omega}\). Tossing a coin three times, the event "exactly 2 heads" = {HHT, HTH, THH}, so \(P(X=2)=3/8\). Rolling two dice, "sum is 7" has 6 pairs, so \(P(X=7)=6/36\).</div>
+<div class="warn"><b>Common trap.</b> (2,1) and (1,2) are <b>different outcomes</b> when rolling two dice, so Ω has 36 elements, not 21. Likewise HT and TH are different. For multi-step experiments, multiply the number of outcomes at each step: \(n\) coin tosses give \(2^n\) outcomes.</div>
+</div><div>
+<figure><img src="img/t5-19.jpg" alt="Table of the 36 outcomes of rolling two dice grouped by sum, with probabilities" loading="lazy"><figcaption>The 36 outcomes of Ω for two dice, grouped by the value of X = sum.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">5.1</span>Random variable</h3>
+<div class="two"><div>
+<p>Many everyday processes generate data that can be thought of as random. We describe them with well-known probability models.</p>
+<ul>
+<li>A <b>random variable</b> is a <b>function (rule)</b> that assigns <b>a number</b> to each outcome in the sample space \(\Omega\) of a random experiment.</li>
+<li>The name is misleading: it refers to neither randomness nor variability. It is simply an <b>assignment of numbers</b>.</li>
+<li>Notation: uppercase \(X, Y, Z\) are random variables; lowercase \(x, y, z\) are particular values.</li>
+</ul>
+<div class="tip"><b>Example.</b> Toss a coin: we can set \(X=0\) for head, \(X=1\) for tail; or \(Y=-1\) / \(Y=1\). One experiment can define many different random variables. Roll a die: faces 1–6 map to 1–6. Bầu cua: Rooster = 1, Fish = 2, Crab = 3, Deer = 4, Shrimp = 5, Gourd = 6. Sum of two dice: \(X\in\{2,3,\dots,12\}\).</div>
+</div><div>
+<figure><img src="img/t5-04.jpg" alt="Random variable mapping the sample space to the real line" loading="lazy"><figcaption>A random variable X maps the sample space Ω to the real number line.</figcaption></figure>
+<figure><img src="img/t5-17.jpg" alt="Dice: sample space, real numbers, interval 0 to 1" loading="lazy"><figcaption>Two steps: X turns outcomes into numbers, then the distribution P(X = x) gives each number a probability in [0, 1].</figcaption></figure>
+</div></div>
+
+<h3><span class="n">5.2</span>Discrete or continuous?</h3>
+<div class="two"><div>
+<table class="stack"><thead><tr><th></th><th>Discrete</th><th>Continuous</th></tr></thead><tbody>
+<tr><td>Question</td><td>"How many?" (counting)</td><td>"How much?" (measuring)</td></tr>
+<tr><td>Examples</td><td>Courses taken, customers, shots until a hit</td><td>Height, weight, revenue, waiting time</td></tr>
+<tr><td>Distributions</td><td>Binomial, Poisson, discrete Uniform</td><td>Normal, Exponential</td></tr>
+</tbody></table>
+<div class="tip"><b>Finite or infinite?</b>
+<ul>
+<li>Archery until a hit: \(X=\{1,2,3,\dots\}\) is <b>discrete, countably infinite</b>.</li>
+<li>Pouring water into a 2-litre bottle: \(0\le X\le 2\) is <b>continuous</b>, bounded.</li>
+<li>Waiting time at the supermarket: \(X\in[0,+\infty)\) is <b>continuous, unbounded above</b>.</li>
+</ul></div>
+</div><div>
+<figure><img src="img/c6-05.jpg" alt="Discrete versus continuous random variables" loading="lazy"><figcaption>Discrete: separate "spikes". Continuous: a smooth curve.</figcaption></figure>
+<figure><img src="img/c6-12.jpg" alt="Tree of probability distributions" loading="lazy"><figcaption>Map of the distributions in this course.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">5.3</span>Probability distribution, PDF and CDF</h3>
+<p>A <b>discrete probability distribution</b> lists every possible value of \(X\) with its probability (mutually exclusive, collectively exhaustive). Two requirements:</p>
+<div class="f">\[0\le P(x_i)\le 1 \qquad\text{and}\qquad \sum_{i=1}^{n}P(x_i)=1\]</div>
+<div class="grid">
+<div class="card"><h4>PDF: probability function</h4>\(P(X=x)\): probability at exactly one value. (For discrete variables, books also call it the PMF.)</div>
+<div class="card"><h4>CDF: cumulative distribution function</h4>\(F(x)=P(X\le x)\): running total of probabilities up to \(x\). Always non-decreasing and ends at 1.</div>
+</div>
+<div class="figs">
+<figure><img src="img/t5-16.jpg" alt="Probability function as spikes on the number line" loading="lazy"><figcaption>Each value on the number line carries a "spike" of probability.</figcaption></figure>
+<figure><img src="img/c6-08.jpg" alt="Two coins: table and chart" loading="lazy"><figcaption>Toss 2 coins, X = number of heads: P(0) = 0.25, P(1) = 0.50, P(2) = 0.25.</figcaption></figure>
+<figure><img src="img/t5-20.jpg" alt="Distribution of the sum of two dice" loading="lazy"><figcaption>Sum of two dice: rises from 1/36 to 6/36 at 7, then falls back to 1/36.</figcaption></figure>
+<figure><img src="img/t5-24.jpg" alt="PDF and CDF of one die" loading="lazy"><figcaption>One die: flat PDF of 1/6; step CDF 1/6, 2/6, …, 6/6.</figcaption></figure>
+<figure><img src="img/t5-25.jpg" alt="PDF and CDF of the sum of two dice" loading="lazy"><figcaption>Sum of two dice: triangular PDF, S-shaped step CDF.</figcaption></figure>
+</div>
+<div class="tip"><b>Reading events with the CDF.</b> \(P(X\le a)=F(a)\); \(P(X&lt;a)=F(a-1)\); \(P(X\ge a)=1-F(a-1)\); \(P(X&gt;a)=1-F(a)\). Only \(P(X\le a)\) is a value of the CDF directly.</div>
+
+<h3><span class="n">5.4</span>Functions of a random variable</h3>
+<div class="two"><div>
+<p>If \(Y=g(X)\), then \(Y\) <b>is also a random variable</b>, since it still assigns a number to each outcome. Example: inches to centimetres, \(g(X)=2.54X\).</p>
+<p>Lecture example: \(P_X(x)=\tfrac19\) for integers \(x\) in \([-4,4]\).</p>
+<ul>
+<li>\(Z=2X+1\): each value \(-7,-5,\dots,9\) still has probability \(\tfrac19\). The distribution spreads out; bar heights stay the same.</li>
+<li>\(Y=|X|\): \(-k\) and \(k\) merge, so \(P(Y=0)=\tfrac19\) and \(P(Y=k)=\tfrac29\) for \(k=1,\dots,4\).</li>
+</ul>
+</div><div>
+<figure><img src="img/t5-30.jpg" alt="Distribution of X and of Z = 2X+1" loading="lazy"><figcaption>Z = 2X + 1: each bar of X moves to a new value.</figcaption></figure>
+<figure><img src="img/t5-31.jpg" alt="Distribution of X and of Y = |X|" loading="lazy"><figcaption>Y = |X|: opposite values merge into one bar of height 2/9.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">5.5</span>Expected value E(X)</h3>
+<div class="f">\[E(X)=\mu=\sum_i x_i\,P(x_i)\]<small>Also called the weighted average of the values.</small></div>
+<ul>
+<li>\(E(X)\) measures the <b>centre</b>. Meaning: the average of \(X\) over a <b>large number of repetitions</b>, not the value we "expect" on one trial.</li>
+<li>Fair die: \(E(X)=1\cdot\tfrac16+2\cdot\tfrac16+\dots+6\cdot\tfrac16=3.5\), even though 3.5 never comes up.</li>
+<li>Win \(+10\) or lose \(10\) with probability 0.5 each: \(E=0\). If the probability of losing is 0.6: \(E=10(0.4)+(-10)(0.6)=-2\).</li>
+</ul>
+<div class="grid">
+<div class="card"><h4>Properties of E</h4>
+\(E[c]=c\)<br>\(E[cX]=cE[X]\)<br>\(E[aX+b]=aE[X]+b\)<br>\(E[X+Y]=E[X]+E[Y]\) (always)<br>\(E[X_1+\dots+X_n]=E[X_1]+\dots+E[X_n]\)<br>\(E[XY]=E[X]E[Y]\) only if \(X,Y\) are independent</div>
+<div class="card"><h4>Table trick</h4>Make columns \(x\), \(P(x)\), \(xP(x)\). The last column sums to \(E(X)\). Add \(x^2P(x)\) to get the variance with the shortcut formula.</div>
+</div>
+
+<h3><span class="n">5.6</span>Variance and standard deviation</h3>
+<p>Three games with the same mean 0: \(X=0\) for sure; \(Y=\pm1\); \(Z=\pm100\) (each side ½). Same expectation, very different "risk". Variance measures spread around the mean.</p>
+<div class="two"><div>
+<div class="f">\[\operatorname{Var}(X)=\sigma^2=E\big[(X-\mu)^2\big]=\sum_i (x_i-\mu)^2P(x_i)\]
+\[\operatorname{Var}(X)=E[X^2]-\big(E[X]\big)^2\qquad \sigma=\sqrt{\operatorname{Var}(X)}\]</div>
+<div class="card"><h4>Properties of Var</h4>
+\(\operatorname{Var}(c)=0\)<br>
+\(\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)\) (adding \(b\) does not change the spread)<br>
+\(X,Y\) independent: \(\operatorname{Var}(X+Y)=\operatorname{Var}(X-Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)\)<br>
+<small>Independent if and only if \(P(X\cap Y)=P(X)P(Y)\) for all values.</small></div>
+</div><div>
+<figure><img src="img/c6-11.jpg" alt="Standard deviation of the number of heads in 2 coin tosses" loading="lazy"><figcaption>Two coins: σ² = 0.50, σ = √0.50 = 0.707.</figcaption></figure>
+</div></div>
+<div class="warn"><b>Check the lecture's numbers.</b> In the die-variance example the last column sums to \(17.5/6\), so \(\operatorname{Var}(X)=\tfrac{35}{12}\approx 2.917\) (σ ≈ 1.708), not 3.5 as the table's final line says. 3.5 is the mean. Also, for independent \(X,Y\), \(\operatorname{Var}(X-Y)\) still <b>adds</b> the two variances.</div>
+
+<h3><span class="n">5.7</span>Sample statistics versus random variables</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Sample (descriptive statistics)</th><th>Random variable (probability theory)</th></tr></thead><tbody>
+<tr><td>Describes</td><td>Observed data from a sample</td><td>A theoretical model of possible outcomes</td></tr>
+<tr><td>Mean symbol</td><td>\(\bar x\)</td><td>\(E(X)\) or \(\mu\)</td></tr>
+<tr><td>Variance symbol</td><td>\(s^2\)</td><td>\(\operatorname{Var}(X)\) or \(\sigma^2\)</td></tr>
+<tr><td>Computed from</td><td>Actual data values</td><td>The probability distribution</td></tr>
+<tr><td>Represents</td><td>The sample's empirical average</td><td>The theoretical average over many repetitions</td></tr>
+</tbody></table></div>
+
+<h3><span class="n">5.8</span>Discrete uniform distribution</h3>
+<div class="two"><div>
+<p>A variable with a <b>finite number of integer values</b> from \(a\) to \(b\), <b>each equally likely</b>. Examples: rolling a die, a lottery with \(n\) equally likely outcomes.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Uniform</th><th>Formula</th></tr></thead><tbody>
+<tr><td>Parameters</td><td>\(a\) = lower limit, \(b\) = upper limit</td></tr>
+<tr><td>PDF</td><td>\(P(X=x)=\dfrac{1}{b-a+1}\)</td></tr>
+<tr><td>CDF</td><td>\(P(X\le x)=\dfrac{x-a+1}{b-a+1}\)</td></tr>
+<tr><td>Domain</td><td>\(x=a,a+1,\dots,b\)</td></tr>
+<tr><td>Mean</td><td>\(E(X)=\dfrac{a+b}{2}\)</td></tr>
+<tr><td>Standard deviation</td><td>\(\sigma=\sqrt{\dfrac{(b-a+1)^2-1}{12}}\)</td></tr>
+<tr><td>Excel</td><td><code>=RANDBETWEEN(a,b)</code></td></tr>
+</tbody></table></div>
+</div><div>
+<figure><img src="img/t5-24.jpg" alt="Flat PDF and step CDF of a die" loading="lazy"><figcaption>Uniform with a = 1, b = 6: equal PDF bars.</figcaption></figure>
+<figure><img src="img/c8-07.jpg" alt="Uniform distribution of ages 18, 20, 22, 24" loading="lazy"><figcaption>Another uniform example (back in Topic 7): ages 18, 20, 22, 24, each with probability 0.25.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">5.9</span>Binomial distribution</h3>
+<div class="two"><div>
+<h4>Bernoulli trial</h4>
+<p>An experiment with only <b>2 outcomes</b>: "success" (\(X=1\), the event of interest) and "failure" (\(X=0\)). \(P(\text{success})=\pi\), \(P(\text{failure})=1-\pi\). The two outcomes are mutually exclusive and collectively exhaustive.</p>
+<h4>Conditions for a binomial</h4>
+<ul>
+<li>A <b>fixed</b> number of trials \(n\).</li>
+<li>Each trial has 2 outcomes.</li>
+<li>\(\pi\) is <b>constant</b> across trials.</li>
+<li>Trials are <b>independent</b> (infinite population without replacement, or finite population with replacement).</li>
+</ul>
+<p>\(X\) = number of successes in \(n\) trials, \(X=0,1,\dots,n\).</p>
+<p><b>Applications:</b> defective chips in a batch, purchases per 100 Shopee visits, voters saying yes, damaged deliveries.</p>
+</div><div>
+<div class="f">\[P(X=x)=\frac{n!}{x!\,(n-x)!}\,\pi^{x}(1-\pi)^{n-x}\]
+<small>\(\dfrac{n!}{x!(n-x)!}={}_nC_x\): the number of ways to place \(x\) successes among \(n\) trials. By definition \(0!=1\).</small></div>
+<div class="f">\[\mu=E(X)=n\pi\qquad \sigma^2=n\pi(1-\pi)\qquad \sigma=\sqrt{n\pi(1-\pi)}\]</div>
+<div class="tip"><b>Combinations.</b> Choosing 3 scoops from 31 flavours: \({}_{31}C_3=\dfrac{31!}{3!\,28!}=\dfrac{31\cdot30\cdot29}{3\cdot2\cdot1}=4495\).</div>
+<div class="tip"><b>Worked example.</b> Each customer buys an extended warranty with \(\pi=0.35\). Of the next 10 customers, \(P(X=3)=\tfrac{10!}{3!\,7!}(0.35)^3(0.65)^7=120(0.042875)(0.04902)=0.2522\).<br><small>One lecture slide writes \(\pi=0.05\) by mistake; it is 0.35.</small></div>
+</div></div>
+<h4>Shape depends on π and n</h4>
+<div class="figs">
+<figure><img src="img/t5-65.jpg" alt="Binomial charts for pi 0.1, 0.2, 0.5, 0.8, 0.9" loading="lazy"><figcaption>π &lt; 0.5: right-skewed. π = 0.5: symmetric. π &gt; 0.5: left-skewed.</figcaption></figure>
+<figure><img src="img/c6-26.jpg" alt="n=5 with pi 0.1 and 0.5, mean and sd" loading="lazy"><figcaption>n = 5: π = 0.1 gives μ = 0.5, σ = 0.6708; π = 0.5 gives μ = 2.5, σ = 1.118.</figcaption></figure>
+<figure><img src="img/c6-23.jpg" alt="Binomial table for n = 10" loading="lazy"><figcaption>Binomial table: n = 10, π = 0.35, x = 3 gives 0.2522. For π &gt; 0.5, read the labels at the bottom and right.</figcaption></figure>
+</div>
+<h4>Compound events</h4>
+<div class="two"><div>
+<p>Events written with inequalities: <b>add the individual probabilities</b>, or use the <b>complement</b> to save time.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Wording</th><th>Notation</th><th>Quick way</th></tr></thead><tbody>
+<tr><td>At least 2</td><td>\(P(X\ge2)\)</td><td>\(1-P(0)-P(1)\)</td></tr>
+<tr><td>More than 2</td><td>\(P(X&gt;2)\)</td><td>\(1-P(X\le2)\)</td></tr>
+<tr><td>At most 2 / no more than 2</td><td>\(P(X\le2)\)</td><td>\(P(0)+P(1)+P(2)\)</td></tr>
+<tr><td>Fewer / less than 2</td><td>\(P(X&lt;2)\)</td><td>\(P(0)+P(1)\)</td></tr>
+<tr><td>At least 1</td><td>\(P(X\ge1)\)</td><td>\(1-P(0)\)</td></tr>
+</tbody></table></div>
+<p>Example: "fewer than 3 of 10 customers buy the warranty" is \(P(X\le2)=0.0135+0.0725+0.1757=0.2617\).</p>
+<p>Excel: <code>=BINOM.DIST(x, n, π, 0)</code> for \(P(X=x)\); use 1 instead of 0 for \(P(X\le x)\).</p>
+</div><div>
+<figure><img src="img/t5-69.jpg" alt="At least two, fewer than two, fewer than 2 or more than 2" loading="lazy"><figcaption>Add the individual probabilities in the region you need.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">5.10</span>Poisson distribution</h3>
+<div class="two"><div>
+<p>Counts <b>how many times an event occurs within a continuous unit</b> (time, distance, area, volume). Examples: customers arriving at an ATM per minute, calls to a hotline in 5 minutes, potholes per mile of road, chocolate chips in a cookie.</p>
+<h4>Defining features</h4>
+<ul>
+<li><b>Independent:</b> one occurrence does not affect another.</li>
+<li><b>Constant rate:</b> the mean number of events per unit is \(\lambda\) (lambda), the same for all units of equal size.</li>
+<li>\(\lambda\) is <b>proportional</b> to the size of the unit: 1.7 customers per minute means 3.4 per 2 minutes.</li>
+<li><b>One parameter</b> only, \(\lambda\). The unit is usually short enough that \(\lambda\) is not large (typically \(\lambda&lt;20\)).</li>
+<li>\(X=0,1,2,\dots\) with no upper limit (unlike the binomial).</li>
+</ul>
+</div><div>
+<div class="f">\[P(X=x)=\frac{\lambda^{x}e^{-\lambda}}{x!}\]<small>\(e\approx 2.71828\) (one slide mistypes it as 2.761828).</small></div>
+<div class="f">\[E(X)=\mu=\lambda\qquad \sigma^2=\lambda\qquad \sigma=\sqrt{\lambda}\]<small>Mean equals variance: a signature of the Poisson.</small></div>
+<figure><img src="img/t5-73.jpg" alt="Flow of time split into units with different counts of events" loading="lazy"><figcaption>Each unit of time holds a different number of events; X counts them in one unit.</figcaption></figure>
+</div></div>
+<div class="figs">
+<figure><img src="img/t5-77.jpg" alt="Poisson with lambda 1, 4, 10" loading="lazy"><figcaption>Small λ: strongly right-skewed. Larger λ: more symmetric and shifted right.</figcaption></figure>
+<figure><img src="img/c6-36.jpg" alt="Poisson shape for lambda 0.5 and 3" loading="lazy"><figcaption>The shape depends only on λ: λ = 0.50 and λ = 3.00.</figcaption></figure>
+<figure><img src="img/t5-78.jpg" alt="Major floods, lambda 1" loading="lazy"><figcaption>One major flood per year on average (λ = 1): P(0) = P(1) = 0.368, P(2) = 0.184.</figcaption></figure>
+<figure><img src="img/t5-79.jpg" alt="World Cup goals, lambda 2.5" loading="lazy"><figcaption>2.5 goals per World Cup match: the peak is at 2 goals (0.257).</figcaption></figure>
+<figure><img src="img/c6-35.jpg" alt="Poisson table and chart for lambda 0.5" loading="lazy"><figcaption>λ = 0.50: P(X = 2) = 0.0758.</figcaption></figure>
+<figure><img src="img/t5-81.jpg" alt="Poisson table and Excel POISSON function" loading="lazy"><figcaption>Three ways: the formula, the Poisson table, or Excel <code>=POISSON.DIST(x, λ, 0)</code> (0 for PDF, 1 for CDF).</figcaption></figure>
+</div>
+
+<h3><span class="n">5.11</span>Binomial or Poisson?</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Binomial</th><th>Poisson</th></tr></thead><tbody>
+<tr><td>The problem gives</td><td>\(n\) trials and a rate \(\pi\) (%, "out of")</td><td>An average \(\lambda\) "per minute / per hour / per metre"</td></tr>
+<tr><td>Values of X</td><td>\(0,1,\dots,n\) (capped)</td><td>\(0,1,2,\dots\) (no cap)</td></tr>
+<tr><td>Mean</td><td>\(n\pi\)</td><td>\(\lambda\)</td></tr>
+<tr><td>Variance</td><td>\(n\pi(1-\pi)\) (less than the mean)</td><td>\(\lambda\) (equal to the mean)</td></tr>
+<tr><td>Excel</td><td><code>BINOM.DIST</code></td><td><code>POISSON.DIST</code></td></tr>
+</tbody></table></div>
+
+<div class="ex">
+<h3><span class="n">✎</span>Practice problems, Topic 5</h3>
+<p class="sub">No answers given. Check your work in Excel (<code>BINOM.DIST</code>, <code>POISSON.DIST</code>).</p>
+<div class="grp">Sample spaces, random variables and distributions</div>
+<ol>
+<li>Flip a coin three times. (i) Write the sample space. (ii) Let X be the number of heads. (iii) Find the probability function P(X = x) by mapping the sample space to the real numbers.</li>
+<li>Write the sample space for: (a) tossing a coin and then rolling a die; (b) drawing two balls one after another, without replacement, from a bag with 1 red, 1 blue and 1 green ball; (c) the number of emails you receive in an hour. For each, say whether it is finite or infinite.</li>
+<li>Which of these could <b>not</b> be a probability distribution? For the valid ones, write the CDF.<br>X: P(0)=0.8, P(1)=0.2 &nbsp;|&nbsp; Y: P(1)=0.05, P(2)=0.15, P(3)=0.25, P(4)=0.40, P(5)=0.10 &nbsp;|&nbsp; Z: P(50)=0.30, P(60)=0.60, P(70)=0.20</li>
+<li>Patients with head trauma in an ER on the midnight shift: x = 0, 1, 2, 3, 4, 5 with P(x) = 0.05, 0.30, 0.25, 0.20, 0.15, 0.05. Find (i) P(X = 1); (ii) P(X ≥ 3); (iii) P(X ≤ 3); (iv) P(X &lt; 4); (v) which of (i)–(iv) is a value of the CDF?</li>
+<li>Same table: compute the mean and standard deviation, and describe the shape.</li>
+<li>Sunday emergency service calls: x = 0, 1, 2, 3, 4, 5 with P(x) = 0.05, 0.10, 0.30, 0.25, 0.20, 0.10. Compute E(X).</li>
+<li>A construction firm bids on 3 jobs worth 10, 20 and 40 (thousand dollars) in profit, with winning probabilities 0.2, 0.8 and 0.3. What is the expected total profit?</li>
+<li>Find the expected gain or loss of a lottery ticket (use the prize table printed on any ticket).</li>
+<li>Find the variance of X = 0 (probability 1); Y = ±1 (½ each); Z = ±100 (½ each). Comment.</li>
+<li>A student insurance plan pays at most 500 for accidents; the probability of a maximum claim is 0.01. What premium gives a profit of $25 per policy?</li>
+<li>Staff ages in a company are uniformly distributed from 20 to 60. Find the mean and standard deviation.</li>
+</ol>
+<div class="grp">Binomial</div>
+<ol start="12">
+<li>Compute: (i) X = 6, n = 0, π = 0.90 (as written in the original; is it valid?); (ii) X = 0, n = 6, π = 0.20; (iii) X = 9, n = 9, π = 0.80.</li>
+<li>Find the mean and standard deviation: (i) n = 8, π = 0.10; (ii) n = 10, π = 0.40; (iii) n = 12, π = 0.50.</li>
+<li>Compute: (i) P(X ≤ 3), n = 8, π = 0.20; (ii) P(X &gt; 7), n = 10, π = 0.50; (iii) P(X &lt; 3), n = 6, π = 0.70.</li>
+<li>20% of hotel customers pay by Momo. Of the next 10 customers: (i) none pay by Momo; (ii) at least two; (iii) fewer than three; (iv) the expected number; (v) the standard deviation.</li>
+<li>A bánh mì vendor in Ho Chi Minh City finds 15% of customers ask for extra chili. For 12 consecutive customers: (1) exactly 3 ask; (2) at most 2 ask; (3) at least 1 asks.</li>
+<li>Oxnard University has 65 MBA places. In the past 75% of admitted students enrolled. It admits 80. What is the probability that more than 65 enrol? (Hint: X = 0, 1, …, 80.)</li>
+</ol>
+<div class="grp">Poisson</div>
+<ol start="18">
+<li>State the mean and standard deviation, then compute: (a) P(X = 6), λ = 4; (b) P(X = 10), λ = 12; (c) P(X = 4), λ = 7.</li>
+<li>Compute: (a) P(X ≤ 3), λ = 4.3; (b) P(X &gt; 7), λ = 5.2; (c) P(X &lt; 4), λ = 2.7.</li>
+<li>At a Highland coffee shop on Thursday 9–10 a.m., customers arrive at 1.7 per minute. What is the probability that at most two arrive in a given minute?</li>
+<li>New 2022 Toyotas average 1.7 problems per vehicle. For a random car, find: (a) at least one problem; (b) no problems; (c) more than three problems.</li>
+<li>L.L. Bean's order centre can handle 5 orders per minute; orders arrive at 3.5 per minute (9 to 12). What is the probability that more than 5 arrive in a given minute?</li>
+<li>Rolled steel averages 0.01 defects per metre. Toyota rejects a 500-metre shipment with more than 10 defects. What is the probability of rejection? (Hint: rescale λ to 500 metres.)</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ======================= TOPIC 6 ======================= -->
+<section class="topic t6" id="t6">
+<div class="band"><div class="wrap">
+<span class="tag">Topic 6</span>
+<h2>Continuous probability distributions and the normal</h2>
+<p>For a continuous variable, probability is area under the curve. Every normal problem reduces to Z and a table lookup, in both directions: from X to a probability, and from a probability back to X.</p>
+</div></div>
+<div class="wrap">
+
+<h3><span class="n">6.1</span>Continuous random variables</h3>
+<div class="two"><div>
+<ul>
+<li>Can take <b>any value on a continuum</b>, limited only by how precisely we measure: thickness, task time, temperature, height.</li>
+<li>Between any two points there is always another (infinitely divisible).</li>
+<li><b>Probability = area under the curve</b> \(f(X)\): \(P(a&lt;X&lt;b)\) is the area between \(a\) and \(b\).</li>
+<li>The probability of <b>any single value is 0</b>: \(P(X=a)=0\). So \(P(X&lt;a)=P(X\le a)\); &lt; versus ≤ does not matter (unlike discrete).</li>
+<li>Total area under the curve is 1.</li>
+</ul>
+</div><div>
+<figure><img src="img/c7-12.jpg" alt="Shaded area between a and b" loading="lazy"><figcaption>P(a &lt; X &lt; b) is the shaded area; any single value has probability 0.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">6.2</span>The normal distribution</h3>
+<div class="two"><div>
+<ul>
+<li><b>Bell-shaped</b> and <b>symmetric</b> about \(\mu\).</li>
+<li><b>Mean = Median = Mode</b>.</li>
+<li>\(\mu\) sets the <b>location</b>: changing \(\mu\) shifts the curve left or right.</li>
+<li>\(\sigma\) sets the <b>spread</b>: larger \(\sigma\) gives a lower, wider bell.</li>
+<li>Tails extend to \(\pm\infty\) without touching the axis.</li>
+<li>Half the area (0.5) lies left of \(\mu\), half right.</li>
+</ul>
+<div class="f">\[f(X)=\frac{1}{\sqrt{2\pi}\,\sigma}\,e^{-\frac12\left(\frac{X-\mu}{\sigma}\right)^2}\]<small>You never compute this by hand; use the Z table.</small></div>
+</div><div>
+<figure><img src="img/c7-04.jpg" alt="Normal bell curve" loading="lazy"><figcaption>Symmetric bell; mean = median = mode.</figcaption></figure>
+<figure><img src="img/c7-05.jpg" alt="Changing sigma widens, changing mu shifts" loading="lazy"><figcaption>Change μ to shift; change σ to stretch.</figcaption></figure>
+<figure><img src="img/c7-13.jpg" alt="Total area 1, each half 0.5" loading="lazy"><figcaption>Total area 1; each half 0.5.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">6.3</span>Standardising: the Z distribution</h3>
+<div class="two"><div>
+<p>Any normal distribution can be transformed into the <b>standard normal Z</b> with mean 0 and standard deviation 1. Z is measured in "standard deviations".</p>
+<div class="f">\[Z=\frac{X-\mu}{\sigma}\qquad\Longleftrightarrow\qquad X=\mu+Z\sigma\]</div>
+<ul>
+<li>Negative Z: below the mean. Positive Z: above the mean.</li>
+<li>Example: \(\mu=100,\ \sigma=50,\ X=200\Rightarrow Z=\tfrac{200-100}{50}=2.0\): X is two standard deviations above the mean.</li>
+<li>The shape stays the same; only the scale changes.</li>
+</ul>
+<div class="f">\[f(Z)=\frac{1}{\sqrt{2\pi}}e^{-\frac12 Z^2}\]</div>
+</div><div>
+<figure><img src="img/c7-08.jpg" alt="Standard normal Z" loading="lazy"><figcaption>Z: mean = 0, SD = 1.</figcaption></figure>
+<figure><img src="img/c7-11.jpg" alt="X units versus Z units" loading="lazy"><figcaption>X = 100 corresponds to Z = 0; X = 200 to Z = 2.0.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">6.4</span>Z tables and the calculator</h3>
+<div class="two"><div>
+<p>There are <b>two kinds of Z table</b>; check the picture at the top of the table first:</p>
+<div class="grid">
+<div class="card"><h4>Cumulative table</h4>Gives \(P(Z&lt;z)\), the area from \(-\infty\) to \(z\). Example \(P(Z&lt;2.00)=0.9772\).</div>
+<div class="card"><h4>Zero-to-z table</h4>Gives \(P(0&lt;Z&lt;z)\). Example \(P(0&lt;Z&lt;1.56)=0.4406\) (row 1.5, column .06). Add 0.5 to convert to cumulative.</div>
+</div>
+<div class="f">
+\(P(Z&gt;z)=1-P(Z&lt;z)\)<br>
+\(P(a&lt;Z&lt;b)=P(Z&lt;b)-P(Z&lt;a)\)<br>
+\(P(Z&lt;-z)=P(Z&gt;z)=1-P(Z&lt;z)\) (symmetry)</div>
+<div class="tip"><b>Casio fx-570ES/VN.</b> MODE → STAT → AC, then SHIFT → 1 (STAT) → DISTR. Choose <b>P(</b> for the left area \(P(Z&lt;z)\); <b>Q(</b> for the area from 0 to \(z\); <b>R(</b> for the right area \(P(Z&gt;z)\). Enter \(z\) and press =.</div>
+</div><div>
+<figure><img src="img/c7-14.jpg" alt="Cumulative table P(Z<2.00)=0.9772" loading="lazy"><figcaption>Cumulative table: area to the left of z.</figcaption></figure>
+<figure><img src="img/c7-15.jpg" alt="Lookup P(0<Z<1.56)=0.4406" loading="lazy"><figcaption>Zero-to-z table: row 1.5, column .06 gives 0.4406.</figcaption></figure>
+<figure><img src="img/c7-16.jpg" alt="Two types of Z table" loading="lazy"><figcaption>The two common Z tables.</figcaption></figure>
+<figure><img src="img/c7-27.jpg" alt="Casio calculator steps" loading="lazy"><figcaption>Casio calculator steps.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">6.5</span>Three basic probability questions</h3>
+<p>Running example: X = time to download an image file, \(\mu=8.0\), \(\sigma=5.0\). For \(X=8.6\): \(Z=\tfrac{8.6-8.0}{5.0}=0.12\).</p>
+<div class="figs">
+<figure><img src="img/c7-18.jpg" alt="P(X<8.6) becomes P(Z<0.12)" loading="lazy"><figcaption>Left: P(X &lt; 8.6) = P(Z &lt; 0.12) = 0.5478.</figcaption></figure>
+<figure><img src="img/c7-21.jpg" alt="P(X>8.6)=1-0.5478" loading="lazy"><figcaption>Right: P(X &gt; 8.6) = 1 − 0.5478 = 0.4522.</figcaption></figure>
+<figure><img src="img/c7-24.jpg" alt="P(8<X<8.6)" loading="lazy"><figcaption>Between: P(8.0 &lt; X &lt; 8.6) = 0.5478 − 0.5000 = 0.0478.</figcaption></figure>
+</div>
+<div class="tip"><b>Always sketch.</b> Draw the bell, mark \(\mu\) and the value, shade the region asked for, then decide whether to add or subtract. Most mistakes come from using the wrong side.</div>
+
+<h3><span class="n">6.6</span>The empirical rule 68–95–99.7</h3>
+<div class="two"><div>
+<p>For <b>any normal distribution</b> (bell-shaped only):</p>
+<ul>
+<li>About <b>68.27%</b> of data lie within \(\mu\pm1\sigma\).</li>
+<li>About <b>95.45%</b> within \(\mu\pm2\sigma\).</li>
+<li>About <b>99.73%</b> within \(\mu\pm3\sigma\).</li>
+</ul>
+</div><div>
+<figure><img src="img/c7-28.jpg" alt="68.27% within one sigma" loading="lazy"><figcaption>μ ± 1σ holds 68.27%.</figcaption></figure>
+<figure><img src="img/c7-29.jpg" alt="95.45% and 99.73%" loading="lazy"><figcaption>μ ± 2σ holds 95.45%; μ ± 3σ holds 99.73%.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">6.7</span>Working backwards: given a probability, find X</h3>
+<div class="two"><div>
+<ol>
+<li>Turn the probability into an <b>area to the left</b>.</li>
+<li>Look it up <b>in reverse</b> (find the closest value in the body of the table) to get \(z\).</li>
+<li>Convert back: \(X=\mu+z\sigma\).</li>
+</ol>
+<div class="tip"><b>Example.</b> What X gives 20% of download times below X? Left area 0.20 gives \(z=-0.84\), so \(X=8.0+(-0.84)(5.0)=3.80\) seconds.</div>
+<div class="tip"><b>Budget Auto (inventory).</b> Lead-time demand ~ N(15, 6); reorder at 20 gallons.<br>
+Stockout probability: \(Z=\tfrac{20-15}{6}=0.83\), \(P(Z&gt;0.83)=1-0.7967=0.2033\).<br>
+For a stockout probability of at most 5%: \(z_{0.05}=1.645\), reorder point \(X=15+1.645(6)=24.87\approx25\) gallons.</div>
+<div class="scroll"><table><thead><tr><th>Right tail</th><th>0.10</th><th>0.05</th><th>0.025</th><th>0.01</th><th>0.005</th></tr></thead><tbody>
+<tr><td>z</td><td>1.28</td><td>1.645</td><td>1.96</td><td>2.33</td><td>2.576</td></tr>
+</tbody></table></div>
+</div><div>
+<figure><img src="img/c7-31.jpg" alt="Reverse lookup area 0.20 gives z=-0.84" loading="lazy"><figcaption>Left area 0.2005 is closest to 0.20, giving z = −0.84.</figcaption></figure>
+<figure><img src="img/c7-37.jpg" alt="Right tail beyond 0.83 is 0.2033" loading="lazy"><figcaption>Stockout probability is the right tail beyond z = 0.83.</figcaption></figure>
+<figure><img src="img/c7-40.jpg" alt="Table lookup z=1.645 for area 0.95" loading="lazy"><figcaption>Right tail 0.05 means left area 0.95, between .9495 and .9505, so z = 1.645.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">6.8</span>Normal approximation to the binomial</h3>
+<div class="two"><div>
+<p>For large \(n\), binomial calculations get tedious. The normal can be used when <b>all three</b> hold:</p>
+<div class="f">\(n&gt;20,\qquad n\pi&gt;5,\qquad n(1-\pi)&gt;5\)<small>Some textbooks use \(n\pi&gt;10\) and \(n(1-\pi)&gt;10\).</small></div>
+<div class="f">\[\mu=n\pi\qquad\sigma=\sqrt{n\pi(1-\pi)}\qquad z=\frac{x\pm0.5-\mu}{\sigma}\]</div>
+<h4>Continuity correction</h4>
+<p>Binomial values are separate bars; each integer \(x\) covers \([x-0.5,\ x+0.5]\). The correction always <b>expands</b> the region of interest.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Binomial</th><th>Use the normal with</th></tr></thead><tbody>
+<tr><td>\(P(X=a)\)</td><td>\(P(a-0.5&lt;X&lt;a+0.5)\)</td></tr>
+<tr><td>\(P(X\le a)\)</td><td>\(P(X&lt;a+0.5)\)</td></tr>
+<tr><td>\(P(X&lt;a)\)</td><td>\(P(X&lt;a-0.5)\)</td></tr>
+<tr><td>\(P(X\ge a)\)</td><td>\(P(X&gt;a-0.5)\)</td></tr>
+<tr><td>\(P(X&gt;a)\)</td><td>\(P(X&gt;a+0.5)\)</td></tr>
+</tbody></table></div>
+<div class="tip"><b>Coffee & Donut.</b> 60% of customers order coffee with their donut; find the probability that exactly 11 of 15 do. \(\mu=9\), \(\sigma=1.897\), \(P(10.5\le X\le11.5)=P(0.79\le Z\le1.32)=0.4066-0.2852=0.1214\).</div>
+<div class="warn"><b>Note.</b> Coffee & Donut has \(n=15\), which fails the lecture's own \(n&gt;20\) rule. The exact binomial value is 0.1268, so the approximation 0.1214 is a little off.</div>
+</div><div>
+<figure><img src="img/c7-44.jpg" alt="Binomial approaches normal as n increases" loading="lazy"><figcaption>n = 4, 16, 64 with π = 0.5: larger n looks more like a bell.</figcaption></figure>
+<figure><img src="img/c7-47.jpg" alt="Continuity correction X>17.5" loading="lazy"><figcaption>"More than 17 heads in 32 tosses": the cut-off is between 17 and 18, so use P(X &gt; 17.5).</figcaption></figure>
+</div></div>
+
+<div class="ex">
+<h3><span class="n">✎</span>Practice, Topic 6</h3>
+<p class="sub">No answers given. Redo the lecture examples without looking at the solutions, then answer the concept questions.</p>
+<ol>
+<li>X ~ N(100, 50). Find Z for X = 200, X = 25 and X = 100.</li>
+<li>X ~ N(8, 5) (download time). Find P(X &lt; 8.6), P(X &gt; 8.6) and P(8.0 &lt; X &lt; 8.6). (The lecture gives 5 minutes for the last one.)</li>
+<li>Same distribution: which X has 20% of download times below it?</li>
+<li>Budget Auto: demand ~ N(15, 6). Find the stockout probability with a reorder point of 20 gallons. If the Pep Zone manager wants a stockout probability of at most 0.05, what should the reorder point be?</li>
+<li>A donut company says 60% of customers order coffee. Use the normal approximation to find the probability that exactly 11 of 15 do. Check the conditions first.</li>
+<li>More than 17 heads in 32 tosses of a fair coin: rewrite as a normal problem with continuity correction and solve.</li>
+<li>Concepts: (a) Why is P(X = a) = 0 for a continuous variable? (b) How does the curve change when σ changes? (c) Is your Z table cumulative or zero-to-z, and how do you convert between them?</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ======================= TOPIC 7 ======================= -->
+<section class="topic t7" id="t7">
+<div class="band"><div class="wrap">
+<span class="tag">Topic 7</span>
+<h2>Sampling distributions and confidence intervals</h2>
+<p>The sample mean x̄ and sample proportion p change from sample to sample, so they have distributions of their own. Knowing them lets us build confidence intervals and choose the sample size.</p>
+</div></div>
+<div class="wrap">
+
+<h3><span class="n">7.1</span>Why sample, and types of samples</h3>
+<div class="two"><div>
+<ul>
+<li>Sampling is <b>faster</b> and <b>cheaper</b> than a census, and analysing a sample is more practical than analysing the whole population.</li>
+<li><b>Probability sample:</b> items are chosen with known probabilities. Types: simple random, systematic, stratified, cluster.</li>
+<li><b>Simple random sample:</b> every item in the frame has an equal chance. Either <b>with replacement</b> (the item goes back into the frame) or <b>without replacement</b>. Selected with a random number table or a computer.</li>
+</ul>
+</div><div>
+<figure><img src="img/c8-03.jpg" alt="Types of probability samples" loading="lazy"><figcaption>Four types of probability samples.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">7.2</span>Sampling distributions</h3>
+<p>A <b>sampling distribution</b> is the distribution of all possible values of a statistic (such as \(\bar x\)) for samples of a given size \(n\) from a population. For the average age of a class, the highest or lowest possible sample mean is unlikely; values in between, near the true mean, are increasingly likely.</p>
+<div class="tip"><b>Example N = 4.</b> Ages of A, B, C, D are 18, 20, 22, 24. The population is uniform: \(\mu=21\), \(\sigma=2.24\). All samples of size \(n=2\) with replacement give 16 samples. Their 16 means have \(\mu_{\bar x}=21\) (equal to \(\mu\)) and \(\sigma_{\bar x}=1.58\) (smaller than \(\sigma\)). The distribution of \(\bar x\) is no longer uniform but piles up in the middle.</div>
+<div class="figs">
+<figure><img src="img/c8-07.jpg" alt="Uniform population 18 to 24" loading="lazy"><figcaption>The population: uniform.</figcaption></figure>
+<figure><img src="img/c8-08.jpg" alt="16 samples of size 2 and their means" loading="lazy"><figcaption>All 16 samples and their means.</figcaption></figure>
+<figure><img src="img/c8-09.jpg" alt="Distribution of the sample means" loading="lazy"><figcaption>Distribution of x̄: not uniform, peaked at 21.</figcaption></figure>
+</div>
+
+<h3><span class="n">7.3</span>Sampling error and standard error</h3>
+<div class="two"><div>
+<div class="f">\[\text{Sampling error}=\bar x-\mu\]<small>Random samples vary, so an estimator is itself a random variable.</small></div>
+<div class="f">\[\mu_{\bar x}=\mu\qquad \sigma_{\bar x}=\frac{\sigma}{\sqrt n}\qquad z=\frac{\bar x-\mu}{\sigma/\sqrt n}\]<small>\(\sigma_{\bar x}\) is the <b>standard error of the mean</b>: the standard deviation of all possible sample means of size \(n\). Assumes sampling with replacement, or without replacement from an infinite population.</small></div>
+<ul>
+<li>As \(n\) grows, \(\sigma_{\bar x}\) shrinks: sample means vary less.</li>
+<li>If the population is normal, \(\bar x\) is normal for every \(n\).</li>
+</ul>
+<div class="tip"><b>Interval for 95% of sample means.</b> \(\mu=368,\ \sigma=15,\ n=25\): \(\mu\pm1.96\tfrac{\sigma}{\sqrt n}=368\pm1.96(3)\), so from 362.12 to 373.88.</div>
+</div><div>
+<figure><img src="img/c8-14.jpg" alt="As n increases the standard error decreases" loading="lazy"><figcaption>The mean of x̄ equals μ; larger n gives a narrower bell.</figcaption></figure>
+<figure><img src="img/c8-15.jpg" alt="95% between two 2.5% tails" loading="lazy"><figcaption>95% in the middle, 2.5% in each tail, so z = ±1.96.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">7.4</span>Central Limit Theorem (CLT)</h3>
+<div class="two"><div>
+<p>Even if the population is <b>not normal</b>, the distribution of \(\bar x\) is <b>approximately normal</b> when \(n\) is large enough, with \(\mu_{\bar x}=\mu\) and \(\sigma_{\bar x}=\sigma/\sqrt n\).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Population shape</th><th>Sample size needed</th></tr></thead><tbody>
+<tr><td>Normal</td><td>Any \(n\): \(\bar x\) is always normal</td></tr>
+<tr><td>Symmetric (e.g. uniform)</td><td>\(n\ge15\) usually enough</td></tr>
+<tr><td>Unknown / skewed</td><td>\(n\ge30\)</td></tr>
+</tbody></table></div>
+<div class="tip"><b>Example.</b> \(n=36,\ \mu=8,\ \sigma=3\), population shape unknown. Since \(n&gt;30\), \(\bar x\) is approximately normal with \(\sigma_{\bar x}=3/\sqrt{36}=0.5\). \(P(7.8\le\bar x\le8.2)=P(-0.4\le Z\le0.4)=0.6554-0.3446=0.3108\).</div>
+</div><div>
+<figure><img src="img/c8-17.jpg" alt="CLT: sampling distribution becomes normal" loading="lazy"><figcaption>With large n the sampling distribution becomes normal, whatever the population.</figcaption></figure>
+<figure><img src="img/c8-19.jpg" alt="Uniform, triangular, normal, skewed populations all give a normal x bar" loading="lazy"><figcaption>Uniform, triangular, normal or skewed: x̄ heads towards a bell.</figcaption></figure>
+<figure><img src="img/c8-23.jpg" alt="Solution diagram: unknown population, large sample, standardise" loading="lazy"><figcaption>Unknown population → large sample → standardise → table.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">7.5</span>Sampling distribution of the proportion p</h3>
+<div class="two"><div>
+<ul>
+<li>\(\pi\): the <b>population</b> proportion with the characteristic.</li>
+<li>\(p=\dfrac{x}{n}\) (\(0\le p\le1\)): the <b>sample</b> proportion, an estimate of \(\pi\).</li>
+<li>Approximately normal when \(n\pi\ge5\) and \(n(1-\pi)\ge5\).</li>
+</ul>
+<div class="f">\[\mu_p=\pi\qquad\sigma_p=\sqrt{\frac{\pi(1-\pi)}{n}}\qquad z=\frac{p-\pi}{\sigma_p}\]</div>
+<div class="tip"><b>Example.</b> 40% of students plan to transfer, \(n=200\). \(\sigma_p=\sqrt{0.4(0.6)/200}=0.03464\). \(P(0.40\le p\le0.45)=P(0\le Z\le1.44)=0.4251\).</div>
+</div><div>
+<figure><img src="img/c8-25.jpg" alt="Sampling distribution of proportions" loading="lazy"><figcaption>The sampling distribution of p is centred at π.</figcaption></figure>
+<figure><img src="img/c8-28.jpg" alt="Standardise P(0.40<=p<=0.45)" loading="lazy"><figcaption>Standardise and look up: 0.4251.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">7.6</span>Point estimates and confidence intervals</h3>
+<div class="two"><div>
+<ul>
+<li><b>Point estimate:</b> a single number. \(\bar x\) estimates \(\mu\); \(p\) estimates \(\pi\).</li>
+<li>A single number says nothing about its accuracy, so we use an <b>interval estimate</b>, the <b>confidence interval</b>: based on one sample, it accounts for sample-to-sample variation, shows how close the unknown parameter probably is, and comes with a <b>% confidence level</b>.</li>
+</ul>
+<div class="f">\[\text{CI}=\text{Point estimate}\pm\text{Margin of error}\]\[\text{Margin of error}=(\text{Critical value})\times(\text{Standard error})\]</div>
+<h4>Confidence level \(1-\alpha\)</h4>
+<ul>
+<li>Stated as a percentage (below 100%). 95% means \(1-\alpha=0.95\), \(\alpha=0.05\), \(\alpha/2=0.025\) in each tail.</li>
+<li><b>Correct interpretation:</b> if we took many samples and built intervals the same way, about 95% of them would contain \(\mu\).</li>
+<li>A <b>specific</b> interval either contains the parameter or it does not: <b>no probability</b> attaches to one interval.</li>
+</ul>
+</div><div>
+<figure><img src="img/c8-33.jpg" alt="Lower limit, point estimate, upper limit" loading="lazy"><figcaption>Lower confidence limit ↔ point estimate ↔ upper confidence limit.</figcaption></figure>
+<figure><img src="img/c8-38.jpg" alt="Estimation process" loading="lazy"><figcaption>The estimation process: from a sample to an interval for μ.</figcaption></figure>
+<figure><img src="img/c8-45.jpg" alt="Many intervals, most contain mu" loading="lazy"><figcaption>A (1 − α) share of intervals contains μ; α do not.</figcaption></figure>
+</div></div>
+<figure><img src="img/c8-41.jpg" alt="Tree of confidence intervals" loading="lazy" style="max-width:560px"><figcaption>The three confidence intervals to know.</figcaption></figure>
+
+<h3><span class="n">7.7</span>CI for the mean, σ known</h3>
+<div class="two"><div>
+<p>Assumptions: \(\sigma\) is known; the population is normal, or the sample is large.</p>
+<div class="f">\[\bar x\pm z_{\alpha/2}\,\frac{\sigma}{\sqrt n}\]</div>
+<div class="tip"><b>Example.</b> 11 circuits, \(\bar x=2.20\) ohms, \(\sigma=0.35\). 95% CI: \(2.20\pm1.96(0.35/\sqrt{11})=2.20\pm0.207\), so \(1.993\le\mu\le2.407\). "We are 95% confident the true mean resistance is between 1.993 and 2.407 ohms."</div>
+</div><div>
+<figure><img src="img/c8-43.jpg" alt="Critical value z=±1.96 for 95%" loading="lazy"><figcaption>95% CI: α/2 = 0.025 per tail, so z = ±1.96.</figcaption></figure>
+<figure><img src="img/c8-44.jpg" alt="Confidence levels and critical values" loading="lazy"><figcaption>Memorise: 90% → 1.645, 95% → 1.96, 99% → 2.58.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">7.8</span>CI for the mean, σ unknown: the t distribution</h3>
+<div class="two"><div>
+<ul>
+<li>In practice σ is almost never known (knowing σ means knowing μ, since σ needs μ).</li>
+<li>Replace \(\sigma\) with \(s\). Because \(s\) also varies, there is extra uncertainty, so use <b>t</b> instead of z.</li>
+<li>Assumptions: the population is normal, or the sample is large.</li>
+</ul>
+<div class="f">\[\bar x\pm t_{\alpha/2,\ df}\,\frac{s}{\sqrt n}\qquad df=n-1\]</div>
+<h4>Student's t distribution</h4>
+<ul>
+<li>A <b>family</b> of distributions, indexed by <b>degrees of freedom</b> \(df=n-1\) (observations free to vary once the mean is fixed).</li>
+<li>Bell-shaped and symmetric but with <b>fatter tails</b> than the normal, so t critical values exceed z.</li>
+<li>As \(n\) grows, t approaches Z (df = ∞ is Z).</li>
+<li>The body of the t table holds <b>t values</b>, not probabilities.</li>
+</ul>
+<div class="tip"><b>Example.</b> \(n=25,\ \bar x=50,\ s=8\), 95% CI: \(df=24\), \(t_{0.025}=2.0639\). \(50\pm2.0639(8/\sqrt{25})\), so \(46.698\le\mu\le53.302\).</div>
+</div><div>
+<figure><img src="img/c8-53.jpg" alt="t curves with df 5, 13 and the normal" loading="lazy"><figcaption>t has fatter tails; more df brings it closer to normal.</figcaption></figure>
+<figure><img src="img/c8-54.jpg" alt="t table lookup df=2, 0.05 gives 2.920" loading="lazy"><figcaption>Look up t by df and upper-tail area (α/2 for two-sided).</figcaption></figure>
+<figure><img src="img/c8-55.jpg" alt="t with 10, 20, 30 df versus Z" loading="lazy"><figcaption>t approaches Z as n increases.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">7.9</span>CI for a population proportion</h3>
+<div class="two"><div>
+<div class="f">\[p\pm z_{\alpha/2}\sqrt{\frac{p(1-p)}{n}}\]<small>Uses the sample \(p\) in place of \(\pi\) in the standard error. Requires \(np&gt;5\) and \(n(1-p)&gt;5\).</small></div>
+</div><div>
+<div class="tip"><b>Example.</b> 25 of 100 people are left-handed, 95% CI: \(0.25\pm1.96\sqrt{0.25(0.75)/100}=0.25\pm1.96(0.0433)\), so 0.1651 to 0.3349. We are 95% confident the true share of left-handers is between 16.51% and 33.49%.</div>
+</div></div>
+
+<h3><span class="n">7.10</span>Determining sample size</h3>
+<div class="two"><div>
+<p>The margin of error \(e\) (also called sampling error) is the amount added to and subtracted from the point estimate. Solve \(e\) for \(n\):</p>
+<div class="grid">
+<div class="card"><h4>For the mean</h4>\[n=\frac{z_{\alpha/2}^2\,\sigma^2}{e^2}\]You need: confidence level, \(e\), \(\sigma\). If \(\sigma\) is unknown, use \(s\) from a pilot sample.</div>
+<div class="card"><h4>For the proportion</h4>\[n=\frac{z_{\alpha/2}^2\,\pi(1-\pi)}{e^2}\]You need: confidence level, \(e\), \(\pi\). If \(\pi\) is unknown, use a pilot sample, or \(\pi=0.5\) to be conservative.</div>
+</div>
+<div class="warn"><b>Always round UP.</b> 219.19 becomes 220; 450.74 becomes 451.</div>
+<div class="tip"><b>Examples.</b> \(\sigma=45\), estimate within ±5 at 90%: \(n=\tfrac{1.645^2(45^2)}{5^2}=219.19\Rightarrow220\).<br>Proportion defective, pilot \(p=0.12\), ±3%, 95%: \(n=\tfrac{1.96^2(0.12)(0.88)}{0.03^2}=450.74\Rightarrow451\).</div>
+</div><div>
+<figure><img src="img/c8-66.jpg" alt="Sample size for the mean" loading="lazy"><figcaption>Sample size for the mean.</figcaption></figure>
+<figure><img src="img/c8-71.jpg" alt="Sample size for the proportion" loading="lazy"><figcaption>Sample size for the proportion.</figcaption></figure>
+</div></div>
+<div class="tip"><b>Ethics when reporting:</b> always give a confidence interval to reflect sampling error, state the confidence level and the sample size, and interpret the interval.</div>
+
+<div class="ex">
+<h3><span class="n">✎</span>Practice problems, Topic 7</h3>
+<p class="sub">No answers given. Before calculating, decide: mean or proportion? σ known or not? z or t?</p>
+<ol>
+<li>A real estate agent estimates the mean value of homes in an area. σ = $5,500 and values are normally distributed. A sample of 16 homes has mean $89,673.12. Give a 95% CI for the mean value.</li>
+<li>A tourism agency estimates average spending per tourist. 56 tourists give x̄ = $258, s = $85. Give a 95% CI.</li>
+<li>A battery maker estimates average battery life. 12 batteries give x̄ = 34.2 hours, s = 5.9 hours. Give a 95% CI.</li>
+<li>A marketing firm samples 100 consumers; 34 use foreign-made products. Give a 95% CI for the foreign share of the market.</li>
+<li>A portable exercise equipment maker finds 28 of 120 travelling business people interested. Give a 95% CI for the proportion interested.</li>
+<li>Population μ = 368, σ = 15, n = 25. Between which values do 95% of sample means lie?</li>
+<li>n = 36 from a population with μ = 8, σ = 3 (shape unknown). Find P(7.8 ≤ x̄ ≤ 8.2) and explain why the normal can be used.</li>
+<li>π = 0.4, n = 200. Find P(0.40 ≤ p ≤ 0.45).</li>
+<li>With σ = 45, what sample size estimates the mean within ±5 at 90%? What sample size estimates the proportion defective within ±3% at 95% if a pilot gives p = 0.12?</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ======================= TOPIC 8 ======================= -->
+<section class="topic t8" id="t8">
+<div class="band"><div class="wrap">
+<span class="tag">Topic 8</span>
+<h2>One-sample hypothesis tests</h2>
+<p>Assume H₀ is true and ask whether the sample is "too far away" to keep it. Two decision rules give the same answer: compare the test statistic with a critical value, or compare the p-value with α.</p>
+</div></div>
+<div class="wrap">
+
+<h3><span class="n">8.1</span>What is a hypothesis?</h3>
+<div class="two"><div>
+<p>A <b>hypothesis</b> is a claim about a <b>population parameter</b>:</p>
+<ul>
+<li>A population mean: "the mean monthly cell phone bill in this city is \(\mu=\$42\)".</li>
+<li>A population proportion: "the proportion of adults with cell phones is \(\pi=0.68\)".</li>
+<li>A population variance \(\sigma^2\).</li>
+</ul>
+<p>Testing is a cycle: get an idea → formulate hypotheses → gather data → find the test statistic → make a decision → revise your ideas.</p>
+</div><div>
+<figure><img src="img/c9-04.jpg" alt="Hypothesis testing as an ongoing process" loading="lazy"><figcaption>Hypothesis testing as an ongoing process.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.2</span>H₀ and H₁</h3>
+<div class="grid">
+<div class="card"><h4>Null hypothesis H₀</h4>
+<ul><li>The claim to be tested; usually the <b>status quo</b> or a historical value.</li>
+<li>Start by assuming H₀ is true, like "innocent until proven guilty".</li>
+<li><b>Always contains</b> =, ≤ or ≥.</li>
+<li>Always about a <b>parameter</b>: write \(H_0:\mu=3\), never \(H_0:\bar X=3\).</li>
+<li>May or may not be rejected.</li></ul></div>
+<div class="card"><h4>Alternative hypothesis H₁</h4>
+<ul><li>The opposite of H₀; challenges the status quo.</li>
+<li>What the test is trying to <b>establish</b>.</li>
+<li><b>Never contains</b> =, ≤ or ≥ (only ≠, &lt;, &gt;).</li>
+<li>May or may not be proven.</li></ul></div>
+</div>
+<div class="two"><div>
+<figure><img src="img/c9-13.jpg" alt="Three forms: lower tail, upper tail, two-tailed" loading="lazy"><figcaption>Three forms: lower-tail, upper-tail, two-tailed. The equality always sits in H₀.</figcaption></figure>
+</div><div>
+<div class="scroll"><table class="stack"><thead><tr><th>The problem says</th><th>H₀</th><th>H₁</th></tr></thead><tbody>
+<tr><td>"is equal to", "is still"</td><td>\(=\)</td><td>\(\ne\)</td></tr>
+<tr><td>"is different", "has changed"</td><td>\(=\)</td><td>\(\ne\)</td></tr>
+<tr><td>"at most", "no more than"</td><td>\(\le\)</td><td>\(&gt;\)</td></tr>
+<tr><td>"more than", "exceeds", "has increased"</td><td>\(\le\)</td><td>\(&gt;\)</td></tr>
+<tr><td>"at least", "no less than"</td><td>\(\ge\)</td><td>\(&lt;\)</td></tr>
+<tr><td>"less than", "has decreased"</td><td>\(\ge\)</td><td>\(&lt;\)</td></tr>
+</tbody></table></div>
+<div class="tip">If the claim contains equality (at most, at least), it is H₀. If the claim is what you want to show (exceeds, less than, different), it is H₁.</div>
+</div></div>
+
+<h3><span class="n">8.3</span>The testing process</h3>
+<div class="grid">
+<div class="card"><h4>Step 1</h4>State H₀ and H₁.</div>
+<div class="card"><h4>Step 2</h4>Choose the significance level α and the sample size n.</div>
+<div class="card"><h4>Step 3</h4>Collect data and compute the test statistic (z or t).</div>
+<div class="card"><h4>Step 4</h4>Find the critical value from α (or compute the p-value).</div>
+<div class="card"><h4>Step 5</h4>Decide whether to reject H₀, then <b>state the conclusion in context</b>.</div>
+</div>
+
+<h3><span class="n">8.4</span>Critical values and rejection regions</h3>
+<div class="two"><div>
+<ul>
+<li>If the sample mean is <b>close</b> to the hypothesised value, do not reject H₀; if it is <b>far</b>, reject.</li>
+<li>How far is "far enough"? The critical value draws a "line in the sand" between the rejection and non-rejection regions.</li>
+<li>Two-tailed test: α is split, α/2 in each tail.</li>
+</ul>
+</div><div>
+<figure><img src="img/c9-15.jpg" alt="Two rejection regions and the non-rejection region" loading="lazy"><figcaption>Two rejection regions (α/2 each) and the non-rejection region in the middle.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.5</span>Type I and Type II errors</h3>
+<div class="two"><div>
+<ul>
+<li><b>Type I error:</b> reject H₀ when H₀ is <b>true</b> (false positive). Its probability is <b>α</b>, the level of significance, set in advance. Considered the serious error.</li>
+<li><b>Type II error:</b> fail to reject H₀ when H₀ is <b>false</b> (false negative). Its probability is <b>β</b>.</li>
+<li>Confidence coefficient \(1-\alpha\): probability of not rejecting H₀ when it is true.</li>
+<li>Power \(1-\beta\): probability of rejecting H₀ when it is false.</li>
+<li>The two errors <b>cannot happen together</b>: Type I only if H₀ is true, Type II only if H₀ is false.</li>
+<li>For a fixed sample size: <b>α up means β down</b>, and vice versa.</li>
+<li>In this course, focus on Type I error (α).</li>
+</ul>
+</div><div>
+<figure><img src="img/c9-17.jpg" alt="Decision versus actual situation table" loading="lazy"><figcaption>The four possible outcomes of a decision.</figcaption></figure>
+<figure><img src="img/c9-18.jpg" alt="Type I and Type II error illustrated with a pregnancy test" loading="lazy"><figcaption>Type I: telling someone who cannot be pregnant that they are. Type II: telling a pregnant person that they are not.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.6</span>Test of the mean, σ known: Z test</h3>
+<div class="two"><div>
+<div class="f">\[Z_{STAT}=\frac{\bar X-\mu_0}{\sigma/\sqrt n}\]</div>
+<h4>Method 1: critical value</h4>
+<p>Compare \(Z_{STAT}\) with \(Z_0\). If \(Z_{STAT}\) falls in the rejection region, reject H₀ ("stat in the tail, null must fail").</p>
+<div class="tip"><b>Two-tailed example (TVs).</b> \(H_0:\mu=3\), \(H_1:\mu\ne3\), \(\sigma=0.8\), \(n=100\), \(\bar X=2.84\), \(\alpha=0.05\).<br>
+\(Z_{STAT}=\tfrac{2.84-3}{0.8/\sqrt{100}}=\tfrac{-0.16}{0.08}=-2.0\). Critical values \(\pm1.96\).<br>
+\(-2.0&lt;-1.96\): <b>reject H₀</b>. There is sufficient evidence that the mean number of TVs is not 3.</div>
+</div><div>
+<figure><img src="img/c9-23.jpg" alt="Critical value approach, lower tail" loading="lazy"><figcaption>If Z<sub>STAT</sub> falls in the shaded region, reject H₀.</figcaption></figure>
+<figure><img src="img/c9-26.jpg" alt="Z stat -2.0 in the rejection region" loading="lazy"><figcaption>Z<sub>STAT</sub> = −2.0 &lt; −1.96: in the rejection region.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.7</span>Method 2: the p-value</h3>
+<div class="two"><div>
+<ul>
+<li>The <b>p-value</b> is the observed level of significance: the area under the curve <b>from the test statistic outwards into the tail</b>.</li>
+<li>Meaning: if H₀ were true, the probability of a result at least as extreme as the sample's.</li>
+</ul>
+<div class="f">p-value &lt; α → reject H₀<br>p-value ≥ α → do not reject H₀<small>"If the p-value is low, H₀ must go."</small></div>
+<ul>
+<li>One-tailed: p-value = one tail area.</li>
+<li><b>Two-tailed: p-value = 2 × one tail area.</b> TV example: \(P(Z&lt;-2.0)=0.0228\), p-value \(=2(0.0228)=0.0456&lt;0.05\), reject H₀. Same conclusion as method 1.</li>
+</ul>
+</div><div>
+<figure><img src="img/c9-30.jpg" alt="Comparing the p-value area with alpha" loading="lazy"><figcaption>Compare areas: the p-value (striped) versus α.</figcaption></figure>
+<figure><img src="img/c9-32.jpg" alt="p-value larger or smaller than alpha" loading="lazy"><figcaption>p-value above α: do not reject. Below α: reject.</figcaption></figure>
+<figure><img src="img/c9-35.jpg" alt="Two-tailed p-value at -2.0 and 2.0" loading="lazy"><figcaption>Two-tailed: each tail holds p-value/2.</figcaption></figure>
+</div></div>
+<div class="tip"><b>Link to confidence intervals (two-tailed tests).</b> The 95% CI for the TV example is \(2.84\pm1.96(0.8/\sqrt{100})\), so \(2.683\le\mu\le2.997\). The interval does <b>not contain</b> 3, so reject H₀ at α = 0.05. If it contains \(\mu_0\), do not reject.</div>
+
+<h3><span class="n">8.8</span>Test of the mean, σ unknown: t test</h3>
+<div class="two"><div>
+<p>Use \(s\) instead of \(\sigma\) and the t distribution with \(df=n-1\); assume the population is normal. Everything else (steps, ideas, conclusions) is the same as when σ is known.</p>
+<div class="f">\[t_{STAT}=\frac{\bar X-\mu_0}{s/\sqrt n}\qquad df=n-1\]</div>
+<div class="tip"><b>Example (New York hotels).</b> \(H_0:\mu=168\), \(H_1:\mu\ne168\). \(n=25,\ \bar X=172.50,\ s=15.40,\ \alpha=0.05\).<br>
+\(t_{STAT}=\tfrac{172.50-168}{15.40/\sqrt{25}}=\tfrac{4.50}{3.08}=1.46\); \(t_0=\pm2.0639\) (df = 24).<br>
+\(1.46&lt;2.0639\): <b>do not reject H₀</b>. There is insufficient evidence that the mean room cost differs from $168.<br>
+The 95% CI, 166.14 to 178.86, contains 168: same conclusion.</div>
+<div class="warn"><b>p-values with t.</b> The exact value needs a computer; the t table only gives a range. Example: df = 24, \(t=1.46\) lies between 1.318 and 1.711, so p-value/2 is between 0.05 and 0.10, and the p-value is between 0.10 and 0.20, above α.</div>
+</div><div>
+<figure><img src="img/c9-21.jpg" alt="Tests of the mean: sigma known z, unknown t" loading="lazy"><figcaption>σ known: z test. σ unknown: t test.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.9</span>One-tailed tests</h3>
+<div class="two"><div>
+<ul>
+<li>H₁ points in <b>one direction</b>, so there is <b>one critical value</b> and the rejection region is in one tail.</li>
+<li><b>Lower tail:</b> \(H_0:\mu\ge\mu_0,\ H_1:\mu&lt;\mu_0\). Reject if \(Z_{STAT}\) (or \(t_{STAT}\)) \(&lt;-Z_0\).</li>
+<li><b>Upper tail:</b> \(H_0:\mu\le\mu_0,\ H_1:\mu&gt;\mu_0\). Reject if the statistic \(&gt;Z_0\).</li>
+<li><b>Do not halve α</b> in a one-tailed test.</li>
+</ul>
+<div class="tip"><b>Example (phone bills).</b> A manager thinks bills have risen above $52: \(H_0:\mu\le52\), \(H_1:\mu&gt;52\). \(n=25,\ \bar X=53.1,\ s=10,\ \alpha=0.10\).<br>
+\(t_{STAT}=\tfrac{53.1-52}{10/\sqrt{25}}=0.55\); \(t_0=1.3178\) (df = 24, one tail).<br>
+\(0.55&lt;1.3178\): <b>do not reject H₀</b>. Insufficient evidence that the mean bill exceeds $52.</div>
+</div><div>
+<figure><img src="img/c9-53.jpg" alt="Lower tail test" loading="lazy"><figcaption>Lower tail: rejection region on the left.</figcaption></figure>
+<figure><img src="img/c9-54.jpg" alt="Upper tail test" loading="lazy"><figcaption>Upper tail: rejection region on the right.</figcaption></figure>
+<figure><img src="img/c9-57.jpg" alt="t stat 0.55 below 1.3178" loading="lazy"><figcaption>t<sub>STAT</sub> = 0.55 does not reach 1.3178.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.10</span>Test of a proportion</h3>
+<div class="two"><div>
+<p>Always a <b>z</b> test (no t case). Check \(n\pi\ge5\) and \(n(1-\pi)\ge5\) using the \(\pi\) in H₀.</p>
+<div class="f">\[Z_{STAT}=\frac{p-\pi_0}{\sqrt{\dfrac{\pi_0(1-\pi_0)}{n}}}\qquad p=\frac{x}{n}\]<small>The denominator uses \(\pi_0\) from H₀, unlike the CI, which uses \(p\).</small></div>
+<div class="tip"><b>Example.</b> A marketing company claims an 8% response rate. A sample of 500 mailings had 25 responses, \(\alpha=0.05\). \(n\pi=40\), \(n(1-\pi)=460\): OK.<br>
+\(H_0:\pi=0.08\), \(H_1:\pi\ne0.08\). \(p=0.05\). \(Z_{STAT}=\tfrac{0.05-0.08}{\sqrt{0.08(0.92)/500}}=-2.47\).<br>
+Critical value: \(-2.47&lt;-1.96\), reject H₀. p-value: \(2(0.0068)=0.0136&lt;0.05\), reject H₀.<br>
+Conclusion: sufficient evidence that the true response rate is not 8%.</div>
+</div><div>
+<figure><img src="img/c9-66.jpg" alt="Z stat -2.47 in the rejection region" loading="lazy"><figcaption>Z<sub>STAT</sub> = −2.47 is in the rejection region.</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.11</span>Test of a variance: χ²</h3>
+<div class="two"><div>
+<div class="f">\[\chi^2_{STAT}=\frac{(n-1)s^2}{\sigma_0^2}\qquad df=n-1\]<small>\(\sigma_0^2\) is the variance claimed in H₀. The population must be normal.</small></div>
+<ul>
+<li>The χ² distribution is <b>not symmetric</b> (right-skewed), so the two critical values of a two-tailed test are not opposites: \(\chi^2_{(1-\alpha/2)}\) and \(\chi^2_{(\alpha/2)}\).</li>
+<li>Upper tail: reject if \(\chi^2_{STAT}&gt;\chi^2_{(\alpha)}\). Lower tail: reject if \(\chi^2_{STAT}&lt;\chi^2_{(1-\alpha)}\).</li>
+<li>The χ² table gives only critical values, so, as with t, you can only infer a <b>range</b> for the p-value.</li>
+</ul>
+</div><div>
+<figure><img src="img/c9-97.jpg" alt="Summary of variance tests" loading="lazy"><figcaption>Variance tests: two-tailed, right-tailed, left-tailed.</figcaption></figure>
+<figure><img src="img/c9-98.jpg" alt="Decision rules for variance tests" loading="lazy"><figcaption>Rejection rules for χ².</figcaption></figure>
+</div></div>
+
+<h3><span class="n">8.12</span>Summary tables (lecture appendix)</h3>
+<div class="figs">
+<figure><img src="img/c9-75.jpg" alt="Summary table, tests of the mean" loading="lazy"><figcaption>Tests of the mean: condition, hypotheses, statistic, critical value and p-value for each tail.</figcaption></figure>
+<figure><img src="img/c9-76.jpg" alt="Decision rules, tests of the mean" loading="lazy"><figcaption>Decision rules for z and t.</figcaption></figure>
+<figure><img src="img/c9-90.jpg" alt="Summary table, tests of a proportion" loading="lazy"><figcaption>Tests of a proportion.</figcaption></figure>
+<figure><img src="img/c9-91.jpg" alt="Decision rules, tests of a proportion" loading="lazy"><figcaption>Decision rules for a proportion.</figcaption></figure>
+</div>
+<div class="tip"><b>Pitfalls and ethics:</b> use randomly collected data to reduce selection bias; do not use human subjects without informed consent; choose α and the type of test (one- or two-tailed) <b>before</b> collecting data; report all findings, both statistical significance and practical importance.</div>
+
+<div class="ex">
+<h3><span class="n">✎</span>Practice problems, Topic 8</h3>
+<p class="sub">No answers given. For each, write H₀/H₁, check conditions, the test statistic, the critical value or p-value, the decision and a conclusion in words.</p>
+<div class="grp">Setting up hypotheses</div>
+<ol>
+<li>A vendor claims his company fills accepted orders in <b>at most</b> six working days on average. You suspect it is longer. State H₀ and H₁.</li>
+<li>A golf ball maker claims the variance of ball weights is controlled to <b>within</b> 0.0028 oz². State H₀ and H₁ to test the claim.</li>
+<li><b>At least</b> 20% of visitors to an electronics website end up ordering. State H₀ and H₁ to test the claim.</li>
+</ol>
+<div class="grp">Means (z and t)</div>
+<ol start="4">
+<li>Average soap use is believed to be 2.5 bars per person per month, σ = 0.8. A sample of n = 20 gives x̄ = 2.3; the population is normal. Test whether μ is still 2.5 at α = 0.05. Which test statistic is appropriate? Does changing the significance level change the conclusion?</li>
+<li>The old process gave lithium-ion batteries an average life of 102.5 hours. Duracell tests a new process on 25 batteries: x̄ = 107 hours, s = 10 hours. Significant at α = 0.05? At α = 0.01? Explain.</li>
+<li>Xenon landing-light bulbs have lifespans ~ N(3,000, 500) hours. A new ballast gives a mean of 3,515 hours on 10 prototype bulbs. At α = 0.01, does the new mean life exceed the current one? What is the p-value?</li>
+<li>Noodles & Company: historical average 1.60 entrées per order. On one Saturday, 40 orders had a mean of 1.80 and a standard deviation of 1.11. At the 5% level, is the average greater than expected?</li>
+<li>Procyon tennis balls should weigh N(2.035, 0.002) ounces. 25 balls average 2.036 ounces. At α = 0.025 (right-tailed), are they heavier than they should be?</li>
+<li>16 ATM transactions average 67 seconds with a standard deviation of 12 seconds. Test whether the mean exceeds 60 seconds at α = 0.01.</li>
+</ol>
+<div class="grp">Proportions</div>
+<ol start="10">
+<li>Goodyear historically held 42% of the tyre market. A sample of 550 cars shows 219 on Goodyear tyres. Test at α = 0.01 whether it still holds 42%.</li>
+<li>A standard says no more than 5% of Halloween candy bags may be underweight. 16 of 200 bags are underweight. (a) At α = 0.025, is the standard violated? Use a right-tailed test. (b) Find the p-value.</li>
+<li>Last year 10% of teenagers bought a new iPhone. This year 39 of 260 did. Test whether the percentage has risen, α = 0.05.</li>
+</ol>
+<div class="grp">Variance</div>
+<ol start="13">
+<li>Armco claims slab width variance should be 156 (squared units); corrective action is taken if it is higher. 25 slabs give a sample variance of 175. At α = 0.05, should action be taken?</li>
+<li>A researcher's null hypothesis is H₀: σ² = 420. A sample of n = 18 gives s² = 512. Choose a suitable H₁ and α and carry out the test.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ======================= KEY ======================= -->
+<section class="keyband" id="key">
+<div class="wrap">
+<h2>Which formula?</h2>
+<p>Read the problem and answer three questions: which parameter (μ, π, σ²)? is σ known? is it estimation or testing?</p>
+<div class="dec">
+<div class="t5"><b>Counting successes in n trials, π known</b>Binomial: \(\binom{n}{x}\pi^x(1-\pi)^{n-x}\). Large n: normal approximation with ±0.5.</div>
+<div class="t5"><b>Counting events in an interval, mean λ known</b>Poisson: \(\lambda^x e^{-\lambda}/x!\).</div>
+<div class="t6"><b>One value X from a normal population</b>\(Z=(X-\mu)/\sigma\). To find X: \(X=\mu+Z\sigma\).</div>
+<div class="t7"><b>A sample mean x̄</b>\(Z=(\bar x-\mu)/(\sigma/\sqrt n)\). Remember to divide by \(\sqrt n\).</div>
+<div class="t7"><b>A sample proportion p</b>\(Z=(p-\pi)/\sqrt{\pi(1-\pi)/n}\).</div>
+<div class="t8"><b>A variance</b>\(\chi^2=(n-1)s^2/\sigma_0^2\), df = n − 1.</div>
+</div>
+<div class="scroll" style="margin-top:22px"><table class="stack"><thead><tr><th>Parameter</th><th>Condition</th><th>Confidence interval</th><th>Test statistic</th></tr></thead><tbody>
+<tr><td>μ</td><td>σ known</td><td>\(\bar x\pm z_{\alpha/2}\,\sigma/\sqrt n\)</td><td>\(Z=\dfrac{\bar x-\mu_0}{\sigma/\sqrt n}\)</td></tr>
+<tr><td>μ</td><td>σ unknown</td><td>\(\bar x\pm t_{\alpha/2,\,n-1}\,s/\sqrt n\)</td><td>\(t=\dfrac{\bar x-\mu_0}{s/\sqrt n}\)</td></tr>
+<tr><td>π</td><td>\(n\pi\ge5,\ n(1-\pi)\ge5\)</td><td>\(p\pm z_{\alpha/2}\sqrt{p(1-p)/n}\)</td><td>\(Z=\dfrac{p-\pi_0}{\sqrt{\pi_0(1-\pi_0)/n}}\)</td></tr>
+<tr><td>σ²</td><td>Normal population</td><td>Not covered</td><td>\(\chi^2=\dfrac{(n-1)s^2}{\sigma_0^2}\)</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Confidence level / two-tailed α</th><th>90% / 0.10</th><th>95% / 0.05</th><th>98% / 0.02</th><th>99% / 0.01</th></tr></thead><tbody>
+<tr><td>\(z_{\alpha/2}\)</td><td>1.645</td><td>1.96</td><td>2.33</td><td>2.58</td></tr>
+<tr><td>\(z_\alpha\) (one-tailed, same α)</td><td>1.28</td><td>1.645</td><td>2.05</td><td>2.33</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<footer><div class="wrap">Figures and charts are taken from the Topic 5 lecture and the Chapter 6–9 slides. Click any figure to enlarge it.</div></footer>
+
+<dialog id="zoom"><button type="button" id="zx" aria-label="Close">×</button><img id="zi" alt=""></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+  const run=()=>{ if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false}); };
+  if(document.readyState==='complete') run(); else addEventListener('load',run);
+  const d=document.getElementById('zoom'), zi=document.getElementById('zi');
+  document.querySelectorAll('figure img').forEach(im=>im.addEventListener('click',()=>{zi.src=im.src;zi.alt=im.alt;d.showModal();}));
+  document.getElementById('zx').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close();});
+}
+</script>
+</body>
+</html>

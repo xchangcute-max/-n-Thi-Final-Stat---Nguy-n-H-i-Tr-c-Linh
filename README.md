@@ -13,3 +13,5 @@ Nội dung:
 
 Trang ôn lý thuyết nhiều màu, có hình và biểu đồ từ bài giảng, bài tập tự luyện không kèm đáp án:
 https://xchangcute-max.github.io/-n-Thi-Final-Stat---Nguy-n-H-i-Tr-c-Linh/ly-thuyet-topic-5-8/
+
+English version: https://xchangcute-max.github.io/-n-Thi-Final-Stat---Nguy-n-H-i-Tr-c-Linh/ly-thuyet-topic-5-8/en.html
